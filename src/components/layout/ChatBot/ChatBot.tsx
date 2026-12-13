@@ -1,32 +1,43 @@
 "use client";
 
-import { ArrowDown, ArrowUp, Bot, MessageCircle, RotateCcw, Sparkles, X, } from "lucide-react";
-import { useEffect, useRef, useState, type FormEvent, } from "react";
+import { ArrowDown, ArrowUp, Bot, MessageCircle, RotateCcw, Sparkles, X } from "lucide-react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 
-import { CHATBOT_CONFIG, QUICK_QUESTIONS, } from "./chatbot.data";
-import { getChatbotResponse } from "./chatbot.utils";
+import { CHATBOT_CONFIG, QUICK_QUESTIONS } from "./chatbot.data";
+import Link from "next/link";
+import { MAX_HISTORY, type ChatResponse } from "@/lib/chatbot/types";
 import type { ChatMessage } from "./chatbot.types";
 
-const INITIAL_MESSAGE: ChatMessage = {
-    id: "welcome",
-    role: "assistant",
-    content: CHATBOT_CONFIG.welcome,
-    timestamp: new Date(),
-};
+function createInitialMessage(): ChatMessage {
+    return { id: "welcome", role: "assistant", content: CHATBOT_CONFIG.welcome, timestamp: new Date() };
+}
+
+function MessageText({ content }: { content: string }) {
+    const paragraphs = content.split(/\n/);
+    return (
+        <div className="space-y-1.5 wrap-break-word">
+            {paragraphs.map((line, index) => {
+                const bullet = /^\s*[-*]\s+/.test(line);
+                const parts = line.replace(/^\s*[-*]\s+/, "").split(/(\*\*[^*]+\*\*|\(85\) 3467-5705)/g);
+                return line.trim() ? (
+                    <p key={`${index}-${line}`} className={bullet ? "relative pl-3 before:absolute before:left-0 before:content-['•']" : "whitespace-pre-wrap"}>
+                        {parts.map((part, i) => part.startsWith("**") && part.endsWith("**") ? <strong key={i} className="font-semibold">{part.slice(2, -2)}</strong> : part === "(85) 3467-5705" ? <Link key={i} href="https://wa.me/558534675705" target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-2">{part}</Link> : part)}
+                    </p>
+                ) : null;
+            })}
+        </div>
+    );
+}
 
 export default function ChatBot() {
     const [isOpen, setIsOpen] = useState(false);
     const [input, setInput] = useState("");
-    const [messages, setMessages] = useState<ChatMessage[]>([
-        INITIAL_MESSAGE,
-    ]);
+    const [messages, setMessages] = useState<ChatMessage[]>(() => [createInitialMessage()]);
     const [isTyping, setIsTyping] = useState(false);
 
     const scrollRef = useRef<HTMLDivElement>(null);
     const inputRef = useRef<HTMLInputElement>(null);
-    const responseTimer = useRef<ReturnType<typeof setTimeout> | null>(
-        null
-    );
+    const requestRef = useRef<AbortController | null>(null);
 
     useEffect(() => {
         if (!isOpen) return;
@@ -41,67 +52,58 @@ export default function ChatBot() {
 
     useEffect(() => {
         return () => {
-            if (responseTimer.current) {
-                clearTimeout(responseTimer.current);
-            }
+            requestRef.current?.abort();
+            requestRef.current = null;
         };
     }, []);
 
-    function sendMessage(value: string) {
+    async function sendMessage(value: string) {
         const content = value.trim();
+        if (!content || content.length > 500 || requestRef.current) return;
 
-        if (!content || isTyping) return;
-
-        const userMessage: ChatMessage = {
-            id: crypto.randomUUID(),
-            role: "user",
-            content,
-            timestamp: new Date(),
-        };
-
-        setMessages((current) => [...current, userMessage]);
+        const controller = new AbortController();
+        requestRef.current = controller;
+        const history = messages.filter(({ id }) => id !== "welcome").slice(-MAX_HISTORY).map(({ role, content }) => ({ role, content }));
+        setMessages((current) => [...current, { id: crypto.randomUUID(), role: "user", content, timestamp: new Date() }]);
         setInput("");
         setIsTyping(true);
 
-        responseTimer.current = setTimeout(() => {
-            const response = getChatbotResponse(content);
+        try {
+            const response = await fetch("/api/chat", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ message: content, history }),
+                signal: controller.signal,
+            });
 
-            const assistantMessage: ChatMessage = {
-                id: crypto.randomUUID(),
-                role: "assistant",
-                content: response,
-                timestamp: new Date(),
-            };
-
-            setMessages((current) => [
-                ...current,
-                assistantMessage,
-            ]);
-
-            setIsTyping(false);
-            responseTimer.current = null;
-        }, 650);
+            if (!response.ok) throw new Error("Falha no atendimento.");
+            const data: ChatResponse = await response.json();
+            if (typeof data.response !== "string" || !data.response.trim()) throw new Error("Resposta inválida.");
+            if (controller.signal.aborted) return;
+            setMessages((current) => [...current, { id: crypto.randomUUID(), role: "assistant", content: data.response.trim(), timestamp: new Date() }]);
+        } catch {
+            if (controller.signal.aborted) return;
+            setMessages((current) => [...current, { id: crypto.randomUUID(), role: "assistant", content: "Não consegui responder agora. Tente novamente ou fale com nossa equipe pelo WhatsApp (85) 3467-5705.", timestamp: new Date() }]);
+        } finally {
+            if (requestRef.current === controller) {
+                requestRef.current = null;
+                setIsTyping(false);
+            }
+        }
     }
 
     function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
-        sendMessage(input);
+        void sendMessage(input);
     }
 
     function resetChat() {
-        if (responseTimer.current) {
-            clearTimeout(responseTimer.current);
-            responseTimer.current = null;
-        }
-
-        setMessages([
-            {
-                ...INITIAL_MESSAGE,
-                timestamp: new Date(),
-            },
-        ]);
+        requestRef.current?.abort();
+        requestRef.current = null;
+        setMessages([createInitialMessage()]);
         setInput("");
         setIsTyping(false);
+        inputRef.current?.focus();
     }
 
     return (
@@ -162,9 +164,7 @@ export default function ChatBot() {
                                             ? "rounded-tl-sm border border-black/5 bg-white text-[#252525]"
                                             : "rounded-tr-sm bg-[#0F0F0F] text-white"
                                             }`}>
-                                        <p className="whitespace-pre-wrap">
-                                            {message.content}
-                                        </p>
+                                        {isAssistant ? <MessageText content={message.content} /> : <p className="whitespace-pre-wrap wrap-break-word">{message.content}</p>}
 
                                         <p className={`mt-2 text-right text-[10px] ${isAssistant ? "text-black/35" : "text-white/45"}`}>
                                             {message.timestamp.toLocaleTimeString("pt-BR",
@@ -200,7 +200,7 @@ export default function ChatBot() {
                                         <button
                                             key={item.id}
                                             type="button"
-                                            onClick={() => sendMessage(item.question)}
+                                            disabled={isTyping} onClick={() => void sendMessage(item.question)}
                                             className="rounded-full border border-black/10 bg-white px-3 py-2 text-xs text-black/75 transition hover:border-black/30 hover:text-black"
                                         >
                                             {item.label}
@@ -234,7 +234,7 @@ export default function ChatBot() {
                         <div className="mt-2 flex items-center justify-center gap-1.5">
                             <Sparkles size={11} className="text-black/30" />
                             <span className="text-[10px] text-black/40">
-                                Assistente virtual Moura Urbanismo
+                                Não compartilhe documentos ou dados pessoais.
                             </span>
                         </div>
                     </form>
