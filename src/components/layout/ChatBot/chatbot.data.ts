@@ -3,9 +3,9 @@ import type { ChatIntent, QuickQuestion } from "./chatbot.types";
 export const CHATBOT_CONFIG = {
     name: "Assistente Moura",
     welcome:
-        "Olá! Seja bem-vindo à Moura Urbanismo. Como posso ajudar você hoje?",
+        "Olá! Sou o assistente virtual da Moura Urbanismo. Você procura um terreno ou precisa de ajuda com algum atendimento?",
     fallback:
-        "Não encontrei uma resposta específica para sua pergunta. Posso ajudar com informações sobre empreendimentos, localização, atendimento e contato com nossa equipe.",
+        "Não tenho essa informação no momento. Nossa equipe pode ajudar pelo WhatsApp (85) 3467-5705.",
 };
 
 export const QUICK_QUESTIONS: QuickQuestion[] = [
@@ -43,7 +43,7 @@ export const CHAT_INTENTS: ChatIntent[] = [
             "tudo bem",
         ],
         response:
-            "Olá! É um prazer receber você. Posso ajudar com informações sobre a Moura Urbanismo e seus empreendimentos.",
+            "Olá! Você procura um terreno para construir ou investir, ou precisa de ajuda com outro assunto?",
         priority: 1,
     },
     {
@@ -59,7 +59,7 @@ export const CHAT_INTENTS: ChatIntent[] = [
             "lotes",
         ],
         response:
-            "A Moura Urbanismo possui empreendimentos imobiliários planejados. Você pode conhecer as opções disponíveis na seção Empreendimentos do nosso site.",
+            "Temos três empreendimentos em destaque no site: Caminhos da Praia, Canoa Residence e Recanto da Serra. Algum deles chama sua atenção?",
         priority: 3,
     },
     {
@@ -75,7 +75,7 @@ export const CHAT_INTENTS: ChatIntent[] = [
             "regiao",
         ],
         response:
-            "Você pode consultar a localização de cada loteamento na página do respectivo empreendimento. Para informações mais específicas, nossa equipe de atendimento poderá ajudar.",
+            "Caminhos da Praia fica em Majorlândia e Canoa Residence em Canoa Quebrada. Ambos no Ceará. Qual deles você gostaria de conhecer melhor?",
         priority: 4,
     },
     {
@@ -92,7 +92,7 @@ export const CHAT_INTENTS: ChatIntent[] = [
             "quanto custa",
         ],
         response:
-            "As condições comerciais podem variar conforme o empreendimento e a disponibilidade. Para receber valores e condições atualizados, recomendamos entrar em contato com nossa equipe.",
+            "Os valores e as condições de pagamento precisam ser confirmados com nossa equipe. Você já tem algum empreendimento em mente?",
         priority: 4,
     },
     {
@@ -105,7 +105,7 @@ export const CHAT_INTENTS: ChatIntent[] = [
             "fatura",
         ],
         response:
-            "Para assuntos relacionados a boletos, vencimentos ou segunda via, recomendamos procurar os canais oficiais de atendimento da Moura Urbanismo. Por segurança, não envie dados bancários ou documentos pessoais neste chat.",
+            "Para consultar boletos, vencimentos ou solicitar segunda via, fale com nossa equipe pelo WhatsApp (85) 3467-5705. Por segurança, não envie documentos ou dados bancários por aqui.",
         priority: 5,
     },
     {
@@ -121,7 +121,7 @@ export const CHAT_INTENTS: ChatIntent[] = [
             "falar com pessoa",
         ],
         response:
-            "Nossa equipe está disponível pelos canais oficiais de atendimento. Acesse a seção Contato do site para encontrar a melhor forma de falar conosco.",
+            "Você pode falar diretamente com nossa equipe pelo WhatsApp (85) 3467-5705.",
         priority: 4,
     },
     {
@@ -134,7 +134,7 @@ export const CHAT_INTENTS: ChatIntent[] = [
             "empresa",
         ],
         response:
-            "A Moura Urbanismo atua no desenvolvimento de empreendimentos imobiliários e loteamentos planejados. Você pode conhecer mais sobre nossa trajetória na seção Sobre Nós.",
+            "A Moura Urbanismo atua há mais de duas décadas no mercado imobiliário, com empreendimentos em diferentes regiões do Ceará. Você pode conhecer nossa história na página Sobre Nós.",
         priority: 3,
     },
     {
@@ -146,7 +146,7 @@ export const CHAT_INTENTS: ChatIntent[] = [
             "agradeco",
         ],
         response:
-            "Por nada! Foi um prazer ajudar. Sempre que precisar, estarei por aqui.",
+            "Por nada! Conte comigo se precisar de mais alguma informação.",
         priority: 2,
     },
 ];
