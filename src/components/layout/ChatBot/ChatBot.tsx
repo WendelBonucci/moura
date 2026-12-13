@@ -9,7 +9,7 @@ import { MAX_HISTORY, type ChatResponse } from "@/lib/chatbot/types";
 import type { ChatMessage } from "./chatbot.types";
 
 function createInitialMessage(): ChatMessage {
-    return { id: "welcome", role: "assistant", content: CHATBOT_CONFIG.welcome, timestamp: new Date() };
+    return { id: "welcome", role: "assistant", content: CHATBOT_CONFIG.welcome };
 }
 
 function MessageText({ content }: { content: string }) {
@@ -64,7 +64,7 @@ export default function ChatBot() {
         const controller = new AbortController();
         requestRef.current = controller;
         const history = messages.filter(({ id }) => id !== "welcome").slice(-MAX_HISTORY).map(({ role, content }) => ({ role, content }));
-        setMessages((current) => [...current, { id: crypto.randomUUID(), role: "user", content, timestamp: new Date() }]);
+        setMessages((current) => [...current, { id: crypto.randomUUID(), role: "user", content }]);
         setInput("");
         setIsTyping(true);
 
@@ -80,10 +80,10 @@ export default function ChatBot() {
             const data: ChatResponse = await response.json();
             if (typeof data.response !== "string" || !data.response.trim()) throw new Error("Resposta inválida.");
             if (controller.signal.aborted) return;
-            setMessages((current) => [...current, { id: crypto.randomUUID(), role: "assistant", content: data.response.trim(), timestamp: new Date() }]);
+            setMessages((current) => [...current, { id: crypto.randomUUID(), role: "assistant", content: data.response.trim() }]);
         } catch {
             if (controller.signal.aborted) return;
-            setMessages((current) => [...current, { id: crypto.randomUUID(), role: "assistant", content: "Não consegui responder agora. Tente novamente ou fale com nossa equipe pelo WhatsApp (85) 3467-5705.", timestamp: new Date() }]);
+            setMessages((current) => [...current, { id: crypto.randomUUID(), role: "assistant", content: "Não consegui responder agora. Tente novamente ou fale com nossa equipe pelo WhatsApp (85) 3467-5705." }]);
         } finally {
             if (requestRef.current === controller) {
                 requestRef.current = null;
@@ -173,11 +173,6 @@ export default function ChatBot() {
                                             : "rounded-tr-sm bg-[#0F0F0F] text-white"
                                             }`}>
                                         {isAssistant ? <MessageText content={message.content} /> : <p className="whitespace-pre-wrap wrap-break-word">{message.content}</p>}
-
-                                        <p className={`mt-2 text-right text-[10px] ${isAssistant ? "text-black/35" : "text-white/45"}`}>
-                                            {message.timestamp.toLocaleTimeString("pt-BR",
-                                                { hour: "2-digit", minute: "2-digit", })}
-                                        </p>
                                     </div>
                                 </div>
                             );
