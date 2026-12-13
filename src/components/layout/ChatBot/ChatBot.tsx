@@ -32,7 +32,7 @@ function MessageText({ content }: { content: string }) {
 export default function ChatBot() {
     const [isOpen, setIsOpen] = useState(false);
     const [input, setInput] = useState("");
-    const [messages, setMessages] = useState<ChatMessage[]>(() => [createInitialMessage()]);
+    const [messages, setMessages] = useState<ChatMessage[]>([]);
     const [isTyping, setIsTyping] = useState(false);
 
     const scrollRef = useRef<HTMLDivElement>(null);
@@ -95,6 +95,14 @@ export default function ChatBot() {
     function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
         void sendMessage(input);
+    }
+
+    function toggleChat() {
+        if (!isOpen && messages.length === 0) {
+            setMessages([createInitialMessage()]);
+        }
+
+        setIsOpen(!isOpen);
     }
 
     function resetChat() {
@@ -244,7 +252,7 @@ export default function ChatBot() {
             <div className="flex justify-end">
                 <button
                     type="button"
-                    onClick={() => setIsOpen((current) => !current)}
+                    onClick={toggleChat}
                     aria-label={isOpen ? "Fechar chatbot" : "Abrir atendimento virtual"}
                     aria-expanded={isOpen}
                     className="group flex h-14 w-14 items-center justify-center rounded-full bg-[#0F0F0F] text-white shadow-xl transition duration-300 hover:scale-105 hover:bg-[#252525] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
