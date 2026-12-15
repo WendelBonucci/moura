@@ -23,8 +23,8 @@ type SocialLink = {
 };
 const institutionalLinks: FooterLink[] = [
     { id: 1, title: "Sobre Nós", href: "/about" },
-    { id: 2, title: "Empreendimentos", href: "/empreendimentos" },
-    { id: 3, title: "Onde nos encontrar", href: "/localizacao" },
+    { id: 2, title: "Empreendimentos", href: "/development" },
+    { id: 3, title: "Onde nos encontrar", href: "/contato#localizacao" },
     { id: 4, title: "Trabalhe Conosco", href: "/trabalhe-conosco" },
 ];
 
@@ -32,7 +32,7 @@ const supportLinks: FooterLink[] = [
     { id: 1, title: "Contato", href: "/contato" },
     { id: 2, title: "Política de Privacidade de Dados", href: "/politica-de-privacidade" },
     { id: 3, title: "Termos de Uso", href: "/termos-de-uso" },
-    { id: 4, title: "Perguntas Frequentes", href: "/faq" },
+    { id: 4, title: "Perguntas Frequentes", href: "/contato#perguntas-frequentes" },
 ];
 
 const socialLinks: SocialLink[] = [
