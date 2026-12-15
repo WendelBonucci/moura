@@ -7,12 +7,95 @@ const benefits = [
     { icon: ShieldCheck, title: "Experiência de mercado", description: "Mais de duas décadas de atuação no mercado imobiliário." },
 ];
 
+function ContactPhone({ secondary = false }: { secondary?: boolean }) {
+    return (
+        <Link href={secondary ? "tel:+558531085454" : "tel:+558534675705"} className="font-semibold text-[#1E3A2E] underline decoration-[#B8D7BE] underline-offset-3 hover:text-[#348B4C] focus-visible:outline-2 focus-visible:outline-[#348B4C]">
+            {secondary ? "(85) 3108-5454" : "(85) 3467-5705"}
+        </Link>
+    );
+}
+
 const questions = [
-    { question: "Como escolher o empreendimento ideal?", answer: "Considere a localização, a finalidade do terreno, a metragem desejada e seu orçamento. Utilize os filtros do catálogo e converse com a equipe para avaliar as opções." },
-    { question: "Quais são os valores e condições de pagamento?", answer: "Os valores, entradas, parcelas e eventuais opções de financiamento devem ser confirmados com a equipe comercial de acordo com o empreendimento e o lote escolhido." },
-    { question: "Todos os lotes estão prontos para construir?", answer: "A situação varia conforme o empreendimento. Consulte a equipe para confirmar a etapa das obras, a infraestrutura e as condições para iniciar a construção." },
-    { question: "Quais documentos são necessários para comprar um lote?", answer: "A documentação depende do tipo de negociação e do comprador. Nossa equipe poderá orientar sobre os documentos necessários e o processo de contratação." },
-    { question: "Como consultar a disponibilidade de lotes ou agendar uma visita?", answer: "Entre em contato pelo WhatsApp oficial da Moura Urbanismo e informe o empreendimento de interesse. A equipe poderá confirmar a disponibilidade e orientar sobre visitas." },
+    {
+        question: "Termo de Construção",
+        answer: (
+            <>
+                <p>Para solicitar o Termo de Construção do seu lote, é necessário cumprir os seguintes requisitos:</p>
+                <ul className="list-disc space-y-2 pl-5">
+                    <li>Ter no mínimo <strong>12 parcelas pagas</strong>.</li>
+                    <li>Agendar a visita de um encarregado de manutenção para demarcar o lote.</li>
+                    <li>Entrar em contato com a empresa pelo telefone <ContactPhone />, solicitando o termo.</li>
+                </ul>
+                <p><strong>Prazo médio:</strong> 30 dias após o agendamento.</p>
+            </>
+        ),
+    },
+    {
+        question: "Termo de Minuta",
+        answer: (
+            <>
+                <p>Para solicitar o Termo de Minuta, é necessário:</p>
+                <ul className="list-disc space-y-2 pl-5">
+                    <li>Estar com o financiamento do terreno quitado.</li>
+                    <li>Efetuar o pagamento da taxa para confecção do termo.</li>
+                    <li>Entrar em contato com a Moura pelos telefones <ContactPhone /> ou <ContactPhone secondary /> e solicitar o documento.</li>
+                </ul>
+                <p><strong>Prazo médio de confecção:</strong> 7 dias úteis após a solicitação.</p>
+                <p><strong>Validade da minuta:</strong> 30 dias.</p>
+            </>
+        ),
+    },
+    {
+        question: "Transferência de Titularidade",
+        answer: (
+            <>
+                <p>Para realizar a transferência de titularidade do seu lote, é necessário:</p>
+                <ul className="list-disc space-y-2 pl-5">
+                    <li>Estar com o financiamento do lote em dia.</li>
+                    <li>Efetuar o pagamento da taxa para confecção do termo.</li>
+                    <li>Apresentar cópias do RG, CPF, comprovante de endereço, certidão de casamento e documentação do cônjuge.</li>
+                    <li>Entrar em contato com a Moura pelos telefones <ContactPhone /> ou <ContactPhone secondary />.</li>
+                </ul>
+                <p><strong>Prazo médio:</strong> 7 dias úteis após a solicitação.</p>
+            </>
+        ),
+    },
+    {
+        question: "2ª Via de Boleto",
+        answer: (
+            <>
+                <p>Os boletos do seu carnê têm validade de <strong>30 dias após o vencimento</strong>.</p>
+                <p>Para solicitar a impressão da segunda via, entre em contato com a empresa pelo telefone <ContactPhone /> ou pelo <Link href="https://wa.me/558534675705" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#1E3A2E] underline underline-offset-3 hover:text-[#348B4C]">WhatsApp (85) 3467-5705</Link>.</p>
+            </>
+        ),
+    },
+    {
+        question: "IPTU",
+        answer: (
+            <>
+                <p>É obrigação do cliente transferir o IPTU para seu nome. Com a cópia autenticada do contrato e os documentos pessoais, solicite a alteração de proprietário na SEFIN.</p>
+                <p>O cliente também é responsável por manter o pagamento dos impostos do terreno em dia.</p>
+            </>
+        ),
+    },
+    {
+        question: "Reajuste de Carnê",
+        answer: (
+            <>
+                <p>Os carnês são emitidos a cada <strong>12 meses</strong>, com reajuste pelo índice <strong>IGP-M</strong>.</p>
+                <p>Para evitar atrasos na entrega, mantenha seu cadastro sempre atualizado. Caso o carnê não chegue em até 5 dias úteis, entre em contato com a Moura.</p>
+            </>
+        ),
+    },
+    {
+        question: "Contrato",
+        answer: (
+            <>
+                <p>Nossos contratos são assinados digitalmente pela plataforma <strong>ClickSign</strong>. Você receberá o link de acesso por WhatsApp ou e-mail.</p>
+                <p>Após a assinatura de todas as partes, será possível baixar o contrato assinado.</p>
+            </>
+        ),
+    },
 ];
 
 const whatsapp = "https://wa.me/558534675705";
@@ -46,14 +129,14 @@ export default function DevelopmentGuide() {
                     <div>
                         <span className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-[#348B4C] uppercase"><span className="h-2 w-2 rounded-full bg-[#0BDA51]" /> Tire suas dúvidas</span>
                         <h2 id="development-faq" className="mt-4 text-3xl font-bold tracking-tight text-[#0F1F17] sm:text-4xl">Perguntas frequentes.</h2>
-                        <p className="mt-5 max-w-sm text-base leading-8 text-[#647168]">Informações para ajudar você a dar o próximo passo com mais clareza.</p>
+                        <p className="mt-5 max-w-sm text-base leading-8 text-[#647168]">Consulte os principais procedimentos, documentos, prazos e orientações para clientes da Moura Urbanismo.</p>
                         <Link href={whatsapp} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 rounded-lg text-sm font-semibold text-[#348B4C] hover:text-[#1E3A2E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#348B4C]">Falar com nossa equipe <ArrowRight size={17} aria-hidden="true" /></Link>
                     </div>
                     <div className="flex flex-col gap-3">
                         {questions.map(({ question, answer }) => (
                             <details key={question} className="group rounded-2xl border border-[#DFE8E0] bg-white open:border-[#B8D7BE]">
                                 <summary className="flex min-h-15 cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-5 py-4 text-sm font-semibold text-[#0F1F17] focus-visible:outline-2 focus-visible:outline-[#348B4C] sm:px-6 sm:text-base [&::-webkit-details-marker]:hidden">{question}<Plus size={20} aria-hidden="true" className="shrink-0 text-[#348B4C] transition-transform group-open:rotate-45 motion-reduce:transition-none" /></summary>
-                                <p className="border-t border-[#E8EEE9] px-5 py-4 text-sm leading-7 text-[#647168] sm:px-6">{answer}</p>
+                                <div className="space-y-3 border-t border-[#E8EEE9] px-5 py-5 text-sm leading-7 text-[#647168] sm:px-6 [&_strong]:font-semibold [&_strong]:text-[#1E3A2E]">{answer}</div>
                             </details>
                         ))}
                     </div>
