@@ -5,7 +5,7 @@ import Link from "next/link";
 import type { IconType } from "react-icons";
 import { motion, useReducedMotion } from "motion/react";
 
-import { ArrowUpRight, MapPin, Mail, ArrowUp, } from "lucide-react";
+import { ArrowUpRight, MapPin, Mail, ArrowUp, LockKeyhole, } from "lucide-react";
 import { FaInstagram, FaFacebookF, FaWhatsapp, } from "react-icons/fa6";
 import { FaYoutube } from "react-icons/fa";
 
@@ -202,6 +202,8 @@ export default function Footer() {
                             Moura Urbanismo.
                         </span>
                     </p>
+
+                    <Link href="/admin" prefetch={false} className="inline-flex items-center gap-2 text-xs text-white/55 transition-colors hover:text-white" title="Painel administrativo demonstrativo"><LockKeyhole size={14} aria-hidden="true" /> Área administrativa</Link>
 
                     <button
                         type="button"

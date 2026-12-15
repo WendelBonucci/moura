@@ -3,9 +3,8 @@ import type { ReactNode } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
 
-import Header from "@/components/layout/Header/Header";
-import Footer from "@/components/layout/Footer/Footer";
-import ChatBot from "@/components/layout/ChatBot/ChatBot";
+import { Suspense } from "react";
+import SiteShell from "@/components/layout/SiteShell";
 
 import "./globals.css";
 
@@ -85,12 +84,9 @@ export default function RootLayout({ children }: RootLayoutProps) {
           Ir para o conteúdo principal
         </Link>
 
-        <Header />
-        <main id="main-content" className="flex-1">
-          {children}
-        </main>
-        <Footer />
-        <ChatBot />
+        <Suspense fallback={<main id="main-content" className="flex-1">{children}</main>}>
+          <SiteShell>{children}</SiteShell>
+        </Suspense>
       </body>
     </html>
   );
