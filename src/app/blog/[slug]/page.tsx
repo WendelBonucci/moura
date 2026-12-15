@@ -12,8 +12,6 @@ export function generateStaticParams() {
     return blogPosts.map(({ slug }) => ({ slug }));
 }
 
-export const dynamicParams = false;
-
 export async function generateMetadata({ params }: ArticleProps): Promise<Metadata> {
     const post = getBlogPost((await params).slug);
     if (!post) return {};
