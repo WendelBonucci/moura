@@ -307,7 +307,7 @@ export default function ChatBot() {
                         <div className="mt-2 flex items-center justify-center gap-1.5">
                             <Sparkles size={11} className="text-black/30" />
                             <span className="text-[10px] text-black/40">
-                                Não compartilhe documentos ou dados pessoais.
+                                Não compartilhe dados pessoais. <Link href="/politica-de-privacidade" className="underline underline-offset-2 hover:text-[#348B4C]">Privacidade</Link>
                             </span>
                         </div>
                     </form>

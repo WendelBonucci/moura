@@ -31,7 +31,6 @@ const institutionalLinks: FooterLink[] = [
 const supportLinks: FooterLink[] = [
     { id: 1, title: "Contato", href: "/contato" },
     { id: 2, title: "Política de Privacidade de Dados", href: "/politica-de-privacidade" },
-    { id: 3, title: "Termos de Uso", href: "/termos-de-uso" },
     { id: 4, title: "Perguntas Frequentes", href: "/contato#perguntas-frequentes" },
 ];
 
