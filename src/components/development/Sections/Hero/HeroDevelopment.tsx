@@ -2,26 +2,27 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowDown, ArrowDownRight, Building2, Hand, MapPin, Mouse, ShieldCheck, } from "lucide-react";
+import { ArrowDown, ArrowDownRight, Building2, MapPin, ShieldCheck } from "lucide-react";
+import { developments, developmentMunicipalityCount } from "@/lib/developments";
 
 const highlights = [
     {
         id: 1,
         icon: Building2,
-        title: "Empreendimentos",
-        description: "Planejados para você",
+        title: `${developments.length} empreendimentos`,
+        description: "Conheça nosso catálogo",
     },
     {
         id: 2,
         icon: MapPin,
-        title: "Localizações",
-        description: "Em diversas regiões do Ceará",
+        title: `${developmentMunicipalityCount} municípios`,
+        description: "Presença em diferentes regiões do Ceará",
     },
     {
         id: 3,
         icon: ShieldCheck,
-        title: "Credibilidade",
-        description: "Mais de 20 anos de experiência",
+        title: "Mais de 20 anos",
+        description: "De experiência no mercado imobiliário",
     },
 ];
 
@@ -49,7 +50,6 @@ export default function HeroDevelopment() {
                         sizes="100vw"
                         className="object-cover object-center" />
                 </motion.div>
-                =
                 <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#0F1F17]/80 via-transparent to-transparent" />
 
                 <motion.div
@@ -106,37 +106,13 @@ export default function HeroDevelopment() {
                 </div>
             </div>
 
-            <motion.div
-                initial={{ opacity: 0, y: reduceMotion ? 0 : 15, }}
-                whileInView={{ opacity: 1, y: 0, }}
-                viewport={{ once: true }}
-                transition={{ duration: reduceMotion ? 0 : 0.6, }}
-                className="relative flex flex-col items-center justify-center px-4 py-8 text-center sm:py-10" >
-                <span className="mb-4 h-px w-10 bg-[#0BDA51]/50" />
-
-                <p className="text-xs font-semibold tracking-[0.16em] text-white/60 uppercase sm:text-sm"> Explore nossas oportunidades  </p>
-
-                <button
-                    type="button"
-                    onClick={scrollToDevelopments}
-                    aria-label="Descer até a seção de empreendimentos"
-                    className="group mt-4 flex cursor-pointer flex-col items-center gap-3 rounded-xl px-5 py-2 text-white transition-colors duration-300 hover:text-[#7DE49A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0BDA51]" >
-                    <span className="flex items-center gap-2 text-sm font-medium sm:hidden">
-                        <Hand size={18} strokeWidth={1.7} aria-hidden="true" />
-                        Deslize para baixo e descubra
-                    </span>
-
-                    <span className="hidden items-center gap-2 text-sm font-medium sm:flex">
-                        <Mouse size={18} strokeWidth={1.7} aria-hidden="true" />
-                        Role para baixo e descubra
-                    </span>
-
-                    <motion.span
-                        animate={reduceMotion ? undefined : { y: [0, 7, 0] }}
-                        transition={{ duration: 1.7, repeat: Infinity, ease: "easeInOut", }}
-                        className="flex h-10 w-10 items-center justify-center rounded-full border border-[#0BDA51]/30 bg-[#0BDA51]/10 text-[#7DE49A] transition-colors duration-300 group-hover:bg-[#0BDA51]/20">
-                        <ArrowDown size={19} aria-hidden="true" />
-                    </motion.span>
+            <motion.div initial={{ opacity: 0, y: reduceMotion ? 0 : 15 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: reduceMotion ? 0 : 0.6 }} className="relative mx-auto flex w-full max-w-360 flex-col items-center px-4 py-12 text-center sm:px-6 sm:py-16 lg:px-10">
+                <span className="mb-5 inline-flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-[#7DE49A] uppercase"><span className="h-2 w-2 rounded-full bg-[#0BDA51]" /> O seu próximo passo começa aqui</span>
+                <h1 className="max-w-3xl text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">O lugar certo para construir <span className="text-[#7DE49A]">o seu futuro.</span></h1>
+                <p className="mt-5 max-w-xl text-sm leading-7 text-white/70 sm:text-base">Descubra loteamentos e condomínios em diferentes regiões do Ceará e encontre a localização que combina com seus planos.</p>
+                <button type="button" onClick={scrollToDevelopments} className="group mt-7 inline-flex min-h-12 cursor-pointer items-center justify-center gap-3 rounded-xl bg-[#0BDA51] px-6 py-3 text-sm font-bold text-[#0F1F17] transition-colors hover:bg-[#7DE49A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                    Explorar empreendimentos
+                    <ArrowDown size={19} aria-hidden="true" className="transition-transform group-hover:translate-y-0.5" />
                 </button>
             </motion.div>
 

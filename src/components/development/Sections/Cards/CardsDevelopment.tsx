@@ -3,13 +3,19 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowRight, Building2, CalendarDays, CheckCircle2, Clock3, MapPin, X, } from "lucide-react";
+import { ArrowRight, Building2, CalendarDays, CheckCircle2, Clock3, MapPin, Search, X, } from "lucide-react";
 
-import { developments, type Development } from "@/lib/developments";
+import { developments, developmentRegions, filterDevelopments, type Development, type DevelopmentRegion } from "@/lib/developments";
 
 export default function CardsDevelopment() {
     const [selectedDevelopment, setSelectedDevelopment] =
         useState<Development | null>(null);
+
+    const [region, setRegion] = useState<DevelopmentRegion | "Todos">("Todos");
+    const [search, setSearch] = useState("");
+    const filteredDevelopments = filterDevelopments(region, search);
+    const filters = ["Todos", ...developmentRegions] as const;
+    const clearFilters = () => { setRegion("Todos"); setSearch(""); };
 
     const reduceMotion = useReducedMotion();
     const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -43,8 +49,6 @@ export default function CardsDevelopment() {
             }
 
             if (event.key === "Tab") {
-                // O modal contém apenas o botão de fechar.
-                // Mantém a navegação por teclado dentro dele.
                 event.preventDefault();
                 closeButtonRef.current?.focus();
             }
@@ -95,12 +99,52 @@ export default function CardsDevelopment() {
 
                     <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[#D8E8DB] bg-white px-4 py-2.5 text-xs font-semibold text-[#348B4C]">
                         <Building2 size={16} aria-hidden="true" />
-                        {developments.length} empreendimentos em destaque
+                        {developments.length} empreendimentos no catálogo
                     </div>
                 </motion.div>
 
+                <div className="mb-8 rounded-3xl border border-[#DFE8E0] bg-white p-5 shadow-sm sm:p-7">
+                    <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+                        <div>
+                            <h3 className="text-lg font-bold text-[#0F1F17]">Explore por região</h3>
+                            <p className="mt-1 text-sm leading-6 text-[#647168]">Escolha onde deseja construir ou investir.</p>
+                        </div>
+                        <div className="w-full lg:max-w-sm">
+                            <label htmlFor="development-search" className="mb-2 block text-xs font-semibold text-[#53675A]">Buscar empreendimento ou cidade</label>
+                            <div className="relative">
+                                <Search size={19} aria-hidden="true" className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-[#348B4C]" />
+                                <input id="development-search" type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Ex.: Cascavel, Buriti, Aracati" className="min-h-12 w-full rounded-xl border border-[#D8E8DB] bg-[#F6F9F6] py-3 pr-4 pl-12 text-sm text-[#0F1F17] outline-none placeholder:text-[#647168] focus:border-[#348B4C] focus:ring-2 focus:ring-[#348B4C]/20" />
+                            </div>
+                        </div>
+                    </div>
+                    <div role="group" aria-label="Filtrar por região" className="mt-6 flex flex-wrap gap-2">
+                        {filters.map((item) => {
+                            const count = item === "Todos" ? developments.length : developments.filter((development) => development.region === item).length;
+                            const active = region === item;
+                            return (
+                                <button key={item} type="button" aria-pressed={active} onClick={() => setRegion(item)} className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#348B4C] sm:text-sm ${active ? "border-[#1E3A2E] bg-[#1E3A2E] text-white" : "border-[#D8E8DB] bg-white text-[#53675A] hover:border-[#348B4C] hover:text-[#348B4C]"}`}>
+                                    {item}<span className={`rounded-full px-2 py-0.5 text-xs ${active ? "bg-white/15" : "bg-[#EAF6ED] text-[#348B4C]"}`}>{count}</span>
+                                </button>
+                            );
+                        })}
+                    </div>
+                </div>
+
+                <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+                    <p role="status" className="text-sm font-medium text-[#53675A]">{filteredDevelopments.length} de {developments.length} empreendimentos encontrados</p>
+                    {(region !== "Todos" || search !== "") && <button type="button" onClick={clearFilters} className="inline-flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-[#348B4C] hover:bg-[#EAF6ED] focus-visible:outline-2 focus-visible:outline-[#348B4C]"><X size={16} aria-hidden="true" /> Limpar filtros</button>}
+                </div>
+
+                {filteredDevelopments.length === 0 ? (
+                    <div className="rounded-3xl border border-dashed border-[#B8D7BE] bg-white px-6 py-16 text-center">
+                        <Search size={34} aria-hidden="true" className="mx-auto mb-4 text-[#348B4C]" />
+                        <h3 className="text-xl font-bold text-[#0F1F17]">Nenhum empreendimento encontrado</h3>
+                        <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-[#647168]">Tente outro nome, cidade ou região para encontrar novas oportunidades.</p>
+                        <button type="button" onClick={clearFilters} className="mt-5 cursor-pointer rounded-xl bg-[#1E3A2E] px-5 py-3 text-sm font-semibold text-white hover:bg-[#2E7D45] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#348B4C]">Ver todos os empreendimentos</button>
+                    </div>
+                ) : (
                 <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-                    {developments.map((development, index) => (
+                    {filteredDevelopments.map((development, index) => (
                         <motion.article
                             key={development.id}
                             initial={{ opacity: 0, y: reduceMotion ? 0 : 30, }}
@@ -159,7 +203,7 @@ export default function CardsDevelopment() {
                                             className="shrink-0 text-[#348B4C]"
                                             aria-hidden="true"
                                         />
-                                        Conheça mais sobre este projeto
+                                        {development.region}
                                     </div>
                                 </div>
 
@@ -174,6 +218,7 @@ export default function CardsDevelopment() {
                         </motion.article>
                     ))}
                 </div>
+                )}
 
                 <motion.div
                     initial={{ opacity: 0, y: reduceMotion ? 0 : 20, }}
