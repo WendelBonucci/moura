@@ -26,6 +26,7 @@ const institutionalLinks: FooterLink[] = [
     { id: 2, title: "Empreendimentos", href: "/development" },
     { id: 3, title: "Onde nos encontrar", href: "/contato#localizacao" },
     { id: 4, title: "Blog", href: "/blog" },
+    { id: 5, title: "Trabalhe Conosco", href: "/trabalhe-conosco" },
 ];
 
 const supportLinks: FooterLink[] = [

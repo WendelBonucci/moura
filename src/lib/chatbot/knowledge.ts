@@ -1,6 +1,7 @@
 import { developments, describeDevelopment, developmentCommercialNotice } from "@/lib/developments";
 import { contactInfo } from "@/lib/contact-info";
 import { privacySummary } from "@/lib/privacy";
+import { careerSummary } from "@/lib/careers";
 import { blogPosts } from "@/lib/blog-posts";
 import { customerFaq, formatCustomerFaq } from "@/lib/customer-faq";
 
@@ -13,6 +14,7 @@ A infraestrutura divulgada não é garantia de obra concluída; use percentuais 
 Procedimentos de atendimento ao cliente (FAQ oficial informado pela equipe):
 ${customerFaq.map((item) => `${item.question}:\n${formatCustomerFaq(item)}`).join("\n\n")}
 Blog do site: artigos demonstrativos sobre construção, investimentos, mercado imobiliário, documentação e qualidade de vida. Temas disponíveis: ${blogPosts.map(({ title }) => title).join("; ")}. Não trate os artigos como promessa de valorização ou aconselhamento personalizado.
+Carreiras: ${careerSummary}
 Privacidade: ${privacySummary}
 Atendimento: WhatsApp ${contactInfo.phone}; telefone adicional ${contactInfo.secondaryPhone}. Endereço informado da Moura Urbanismo: ${contactInfo.address}. A página Contato apresenta o mapa, canais oficiais e FAQ. O formulário ainda está em implantação e não envia mensagens. Encaminhe questões comerciais específicas, contratos, boletos e documentos para a equipe. Não gere boletos nem solicite dados pessoais.
 `.trim();

@@ -3,7 +3,7 @@ export const privacySections = [
         "id": "abrangencia",
         "title": "Sobre esta política",
         "paragraphs": [
-            "Esta política descreve as práticas de privacidade da versão demonstrativa do site Moura Urbanismo, incluindo a navegação, o catálogo, o blog, os canais de contato e a assistente virtual MIA.",
+            "Esta política descreve as práticas de privacidade da versão demonstrativa do site Moura Urbanismo, incluindo a navegação, o catálogo, o blog, os canais de contato, a página Trabalhe Conosco e a assistente virtual MIA.",
             "A versão ainda não possui autenticação funcional, banco de dados de clientes ou envio de formulários. Não utilize o ambiente demonstrativo para fornecer dados pessoais reais. A identificação da pessoa jurídica controladora e do canal específico de privacidade deverá ser confirmada pela empresa antes da publicação oficial."
         ]
     },
@@ -13,6 +13,7 @@ export const privacySections = [
         "paragraphs": [
             "Ao navegar, os serviços de hospedagem podem processar informações técnicas, como endereço IP, navegador, horários e registros de acesso, para disponibilizar o site, diagnosticar falhas e proteger a infraestrutura.",
             "O formulário de contato contém campos de nome, CPF opcional, e-mail, telefone, assunto e mensagem. Nesta versão, a validação ocorre no navegador, sem envio ao servidor ou gravação em banco de dados. O recurso deve ser testado apenas com informações fictícias.",
+            "A página Trabalhe Conosco permite testar o preenchimento de nome, e-mail, telefone, vaga desejada, apresentação opcional e seleção de currículo em PDF de até 5 MB. O arquivo selecionado e os campos são tratados localmente no navegador, sem transmissão ao servidor ou armazenamento em banco próprio. Use somente dados e arquivos fictícios. Antes de receber candidaturas reais, a empresa deverá definir finalidade, base legal, acesso restrito, retenção e descarte dos documentos.",
             "As mensagens enviadas à MIA são processadas para responder a perguntas sobre a empresa, os empreendimentos e os procedimentos de atendimento. O histórico recente da conversa pode acompanhar a solicitação para preservar o contexto. Não informe CPF, documentos, senhas, dados bancários ou informações sensíveis no chat."
         ]
     },
@@ -37,7 +38,7 @@ export const privacySections = [
         "id": "retencao",
         "title": "Armazenamento e retenção",
         "paragraphs": [
-            "Os dados do formulário não são enviados nem armazenados pela aplicação. O histórico exibido no chat permanece no estado da página durante a sessão e não é gravado em banco de dados próprio. Reiniciar a conversa limpa o histórico exibido, mas não elimina eventuais registros já tratados pelos fornecedores.",
+            "Os dados dos formulários de contato e candidatura, inclusive o PDF selecionado, não são enviados nem armazenados pela aplicação. O histórico exibido no chat permanece no estado da página durante a sessão e não é gravado em banco de dados próprio. Reiniciar a conversa limpa o histórico exibido, mas não elimina eventuais registros já tratados pelos fornecedores.",
             "Registros técnicos de hospedagem e dados processados por serviços externos podem seguir prazos próprios. A política definitiva deverá identificar os períodos ou critérios de retenção, inclusive para os futuros recursos de autenticação e atendimento."
         ]
     },
@@ -73,4 +74,4 @@ export const privacySections = [
     }
 ] satisfies { id: string; title: string; paragraphs: string[]; bullets?: string[] }[];
 
-export const privacySummary = "A política de privacidade está na página /politica-de-privacidade e descreve esta versão demonstrativa. O formulário de contato apenas valida dados localmente; não envia nem armazena informações. Login e banco de dados ainda não estão ativos. A MIA envia a mensagem e o histórico recente ao servidor e, quando necessário, à Groq para responder; não possui histórico em banco de dados próprio. A hospedagem e serviços externos, como Google Maps, podem tratar dados técnicos. Não afirme que não há coleta por terceiros, não prometa retenção zero ou segurança absoluta. O usuário pode consultar os direitos previstos na LGPD e pedir orientação pelo atendimento oficial, sem enviar documentos no chat. A política é preliminar, pendente de validação pela empresa.";
+export const privacySummary = "A política de privacidade está na página /politica-de-privacidade e descreve esta versão demonstrativa. Os formulários de contato e candidatura apenas validam dados localmente; não enviam nem armazenam informações ou currículos. Login e banco de dados ainda não estão ativos. A MIA envia a mensagem e o histórico recente ao servidor e, quando necessário, à Groq para responder; não possui histórico em banco de dados próprio. A hospedagem e serviços externos, como Google Maps, podem tratar dados técnicos. Não afirme que não há coleta por terceiros, não prometa retenção zero ou segurança absoluta. O usuário pode consultar os direitos previstos na LGPD e pedir orientação pelo atendimento oficial, sem enviar documentos no chat. A política é preliminar, pendente de validação pela empresa.";

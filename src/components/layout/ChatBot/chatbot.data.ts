@@ -1,4 +1,5 @@
 import { developments } from "@/lib/developments";
+import { careerRoles } from "@/lib/careers";
 import { customerFaq, formatCustomerFaq } from "@/lib/customer-faq";
 import type { ChatIntent, QuickQuestion } from "./chatbot.types";
 
@@ -139,6 +140,12 @@ export const CHAT_INTENTS: ChatIntent[] = [
         response:
             "A Moura Urbanismo atua há mais de duas décadas no mercado imobiliário, com empreendimentos em diferentes regiões do Ceará. Você pode conhecer nossa história na página Sobre Nós.",
         priority: 3,
+    },
+    {
+        id: "carreiras",
+        keywords: ["trabalhe conosco", "vagas", "vagas de emprego", "curriculo", "enviar curriculo", "como enviar meu curriculo", "quais sao as vagas"],
+        response: `Na página Trabalhe Conosco, disponível no rodapé, você encontra as funções ${careerRoles.map(({ title }) => title).join(", ")}. São exemplos para avaliação da empresa; as vagas não estão confirmadas. O formulário permite testar um PDF de até 5 MB, mas ainda não recebe candidaturas. Não envie dados pessoais pelo chat.`,
+        priority: 4,
     },
     {
         id: "agradecimento",
