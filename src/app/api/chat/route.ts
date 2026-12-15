@@ -17,6 +17,9 @@ export async function POST(request: Request) {
         const response = await generateChatResponse(parsed.data);
         return NextResponse.json({ response, source: "groq" } satisfies ChatResponse);
     } catch {
-        return NextResponse.json({ response: "Não consegui consultar essa informação agora. Você pode tentar novamente ou falar com nossa equipe pelo WhatsApp (85) 3467-5705.", source: "fallback" } satisfies ChatResponse);
+        const normalized = message.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+        const shortReply = /^(?:sim|nao|pode ser|pode|quero|nao quero|isso|isso mesmo)$/.test(normalized);
+        const response = shortReply ? "Você pode me dizer um pouco mais sobre o que gostaria de consultar?" : "Não consegui responder agora. Você pode tentar novamente ou falar com nossa equipe pelo WhatsApp (85) 3467-5705.";
+        return NextResponse.json({ response, source: "fallback" } satisfies ChatResponse);
     }
 }

@@ -7,6 +7,7 @@ import { useReducedMotion } from "motion/react";
 import { CHATBOT_CONFIG, QUICK_QUESTIONS } from "./chatbot.data";
 import Link from "next/link";
 import { MAX_HISTORY, type ChatResponse } from "@/lib/chatbot/types";
+import { getSocialResponse } from "@/lib/chatbot/social";
 import type { ChatMessage } from "./chatbot.types";
 
 function createInitialMessage(): ChatMessage {
@@ -115,7 +116,7 @@ export default function ChatBot() {
 
         const controller = new AbortController();
         requestRef.current = controller;
-        const history = messages.filter(({ id }) => id !== "welcome").slice(-MAX_HISTORY).map(({ role, content }) => ({ role, content }));
+        const history = messages.filter(({ id }) => id !== "welcome").slice(-MAX_HISTORY).map(({ role, content }) => ({ role, content: content.slice(0, 2000) }));
         setMessages((current) => [...current, { id: crypto.randomUUID(), role: "user", content }]);
         setInput("");
         setIsTyping(true);
@@ -129,6 +130,9 @@ export default function ChatBot() {
         }
 
         try {
+            const socialResponse = getSocialResponse(content, history.length > 0);
+            if (socialResponse) { await showResponse(socialResponse); return; }
+
             const response = await fetch("/api/chat", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },

@@ -1,14 +1,8 @@
 import { CHAT_INTENTS, CHATBOT_CONFIG } from "./chatbot.data";
 
-export function normalizeText(value: string): string {
-    return value
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase()
-        .replace(/[^a-z0-9\s]/g, " ")
-        .replace(/\s+/g, " ")
-        .trim();
-}
+import { normalizeText, getSocialResponse } from "@/lib/chatbot/social";
+
+export { normalizeText };
 
 function matchesKeyword(
     normalizedMessage: string,
@@ -24,6 +18,8 @@ function matchesKeyword(
 }
 
 export function getChatbotResponse(message: string): string {
+    const socialResponse = getSocialResponse(message);
+    if (socialResponse) return socialResponse;
     const normalizedMessage = normalizeText(message);
 
     if (!normalizedMessage) {
