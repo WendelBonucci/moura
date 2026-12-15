@@ -169,7 +169,7 @@ export default function Comments() {
 
                         <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto">
                             <Link
-                                href="/empreendimentos"
+                                href="/development"
                                 className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-[#0BDA51] px-7 py-3.5 text-sm font-bold whitespace-nowrap text-[#0F1F17] transition-all duration-300 hover:bg-neongreen hover:shadow-lg hover:shadow-[#0BDA51]/15">
                                 Quero conquistar meu lote
                                 <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-1" />

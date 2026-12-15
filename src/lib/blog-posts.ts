@@ -33,7 +33,7 @@ export const blogPosts: BlogPost[] = [
                 "body": "Compare o custo total das duas alternativas, não apenas o preço anunciado. Considere o prazo disponível, a localização e o quanto deseja personalizar o imóvel. Se optar por construir, confirme as condições do terreno e as exigências locais antes de iniciar a obra."
             }
         ],
-        "reference": "https://mouraonline.com/blog-news/"
+        "reference": "https://mouraonline.com/comprar-um-terreno-e-construir-uma-casa-ou-comprar-uma-casa-pronta/"
     },
     {
         "slug": "casa-mais-tecnologica",
@@ -55,7 +55,7 @@ export const blogPosts: BlogPost[] = [
                 "body": "Prefira dispositivos com atualizações de segurança, use senhas exclusivas e verificação em duas etapas quando disponível. Avalie a compatibilidade entre equipamentos e evite depender de automações para funções essenciais sem uma alternativa manual."
             }
         ],
-        "reference": "https://mouraonline.com/blog-news/"
+        "reference": "https://mouraonline.com/conheca-os-itens-para-deixar-sua-casa-mais-tecnologica/"
     },
     {
         "slug": "vantagens-morar-no-interior",
@@ -77,7 +77,7 @@ export const blogPosts: BlogPost[] = [
                 "body": "Conheça a região em horários distintos e converse com moradores. Compare as despesas de moradia e transporte com seu orçamento. A melhor escolha é aquela que combina seus objetivos com a infraestrutura disponível."
             }
         ],
-        "reference": "https://mouraonline.com/blog-news/"
+        "reference": "https://mouraonline.com/quais-as-vantagens-de-morar-no-interior/"
     },
     {
         "slug": "investir-em-terrenos-no-ceara",

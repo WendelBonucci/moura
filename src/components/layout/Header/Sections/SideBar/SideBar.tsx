@@ -257,7 +257,7 @@ export default function SideBar() {
                                         </div>
 
                                         <p className="mt-6 text-center text-xs text-[#8B978E]">
-                                            © {new Date().getFullYear()} Moura Urbanismo
+                                            © 2026 Moura Urbanismo
                                         </p>
                                     </div>
                                 </motion.div>

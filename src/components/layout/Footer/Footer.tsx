@@ -25,7 +25,7 @@ const institutionalLinks: FooterLink[] = [
     { id: 1, title: "Sobre Nós", href: "/about" },
     { id: 2, title: "Empreendimentos", href: "/development" },
     { id: 3, title: "Onde nos encontrar", href: "/contato#localizacao" },
-    { id: 4, title: "Trabalhe Conosco", href: "/trabalhe-conosco" },
+    { id: 4, title: "Blog", href: "/blog" },
 ];
 
 const supportLinks: FooterLink[] = [
@@ -38,7 +38,7 @@ const socialLinks: SocialLink[] = [
     {
         id: 1,
         title: "Instagram",
-        href: "https://www.instagram.com/moura.urbanismo",
+        href: "https://www.instagram.com/mouraonline/",
         icon: FaInstagram,
     },
     {
@@ -49,14 +49,14 @@ const socialLinks: SocialLink[] = [
     },
     {
         id: 3,
-        title: "LinkedIn",
+        title: "YouTube",
         href: "https://www.youtube.com/@mouraurbanismo",
         icon: FaYoutube,
     },
     {
         id: 4,
         title: "WhatsApp",
-        href: "https://web.whatsapp.com/send?phone=558534675705&text=",
+        href: "https://wa.me/558534675705",
         icon: FaWhatsapp,
     },
 ];
@@ -71,7 +71,7 @@ export default function Footer() {
 
     return (
         <footer className="relative w-full overflow-hidden bg-[#0F1F17] text-white">
-            <div className="pointer-events-none absolute -right-40 -top-40 h-125] w-125 rounded-full bg-[#0BDA51]/5 blur-3xl" />
+            <div className="pointer-events-none absolute -right-40 -top-40 h-125 w-125 rounded-full bg-[#0BDA51]/5 blur-3xl" />
 
             <div className="relative mx-auto w-full max-w-360 px-4 pt-16 pb-10 sm:px-6 sm:pt-20 lg:px-10 lg:pt-24 xl:px-12">
 
@@ -157,13 +157,12 @@ export default function Footer() {
                             Planejando espaços, construindo futuros e
                             transformando sonhos em realidade.
                         </p>
-                        =
                         <div className="mt-7 flex items-center gap-3">
                             {socialLinks.map((item) => {
                                 const Icon = item.icon;
 
                                 return (
-                                    <a
+                                    <Link
                                         key={item.id}
                                         href={item.href}
                                         target="_blank"
@@ -172,7 +171,7 @@ export default function Footer() {
                                         title={item.title}
                                         className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white/75 transition-all duration-300 hover:-translate-y-1 hover:border-[#0BDA51]/50 hover:bg-[#0BDA51] hover:text-[#0F1F17] motion-reduce:transform-none">
                                         <Icon size={19} strokeWidth={1.8} aria-hidden="true" />
-                                    </a>
+                                    </Link>
                                 );
                             })}
                         </div>

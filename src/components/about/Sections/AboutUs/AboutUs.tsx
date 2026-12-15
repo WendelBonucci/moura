@@ -136,7 +136,7 @@ export default function AboutUs() {
                             </div>
                         </div>
 
-                        <Link href="/empreendimentos"
+                        <Link href="/development"
                             className="group mt-10 inline-flex min-h-12 items-center gap-3 rounded-xl bg-[#0F1F17] px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#1E3A2E]">
                             Conheça nossos empreendimentos
                             <ArrowRight

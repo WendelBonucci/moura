@@ -57,7 +57,7 @@ export default function HeroAbout() {
                     </div>
 
                     <div className="mt-10 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-                        <Link href="/empreendimentos"
+                        <Link href="/development"
                             className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-[#0BDA51] px-7 py-3.5 text-sm font-semibold text-[#0F1F17] transition-all duration-300 hover:bg-[#7DE49A] hover:shadow-lg hover:shadow-[#0BDA51]/15">
                             Nossos empreendimentos
                             <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-1" />

@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
+import Link from "next/link";
 
 type LoginModalProps = {
     isOpen: boolean;
@@ -135,7 +136,7 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
 
                 <div className="mt-8 border-t border-gray-100 pt-5">
                     <p className="text-center text-xs leading-relaxed text-gray-400">
-                        Ao continuar, você concorda com nossos Termos de Uso e Política de Privacidade.
+                        A área do cliente está em desenvolvimento. Consulte nossa <Link href="/politica-de-privacidade" onClick={onClose} className="font-semibold text-[#348B4C] underline underline-offset-2">Política de Privacidade</Link>.
                     </p>
                 </div>
             </div>

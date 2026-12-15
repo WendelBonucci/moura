@@ -85,7 +85,7 @@ export default function About() {
                     </div>
 
                     <Link
-                        href="/sobre"
+                        href="/about"
                         className="group mt-10 inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-[#1E3A2E] px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#2F713A] hover:shadow-lg hover:shadow-green-900/15">
                         Conheça nossa história
                         <ArrowUpRight size={18} className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
