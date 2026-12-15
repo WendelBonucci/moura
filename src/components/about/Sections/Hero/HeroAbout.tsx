@@ -4,12 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, ArrowUpRight, Building2 } from "lucide-react";
+import { developments, developmentMunicipalityCount } from "@/lib/developments";
 
 export default function HeroAbout() {
     const reduceMotion = useReducedMotion();
 
     return (
-        <section className="relative isolate w-full overflow-hidden bg-[#0F1F17] pt-32 pb-20 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28">
+        <section aria-labelledby="about-hero-title" className="relative isolate w-full overflow-hidden bg-[#0F1F17] pt-32 pb-20 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28">
             <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
                 <div className="absolute -top-40 -right-40 h-150 w-150 rounded-full bg-[#0BDA51]/10 blur-[120px]" />
                 <div className="absolute -bottom-60 -left-40 h-125 w-125 rounded-full bg-[#3E5A3F]/20 blur-[100px]" />
@@ -28,7 +29,7 @@ export default function HeroAbout() {
                         Nossa história, nosso compromisso
                     </span>
 
-                    <h1 className="max-w-2xl text-4xl leading-[1.12] font-bold tracking-tight text-white sm:text-5xl lg:text-[3.5rem] xl:text-6xl">
+                    <h1 id="about-hero-title" className="max-w-2xl text-4xl leading-[1.12] font-bold tracking-tight text-white sm:text-5xl lg:text-[3.5rem] xl:text-6xl">
                         Conheça a{" "}
                         <span className="text-[#7DE49A]">
                             Moura Empreendimentos.
@@ -51,8 +52,14 @@ export default function HeroAbout() {
                         <div className="h-12 w-px bg-white/15" />
 
                         <div className="flex flex-col gap-1">
-                            <span className="text-lg font-semibold text-white sm:text-xl">Ceará</span>
-                            <span className="text-xs font-medium text-white/60 sm:text-sm">Nossa região de atuação</span>
+                            <span className="text-3xl font-bold tracking-tight text-[#7DE49A] sm:text-4xl">{developments.length}</span>
+                            <span className="text-xs font-medium text-white/60 sm:text-sm">Empreendimentos no catálogo</span>
+                        </div>
+                        <div className="hidden h-12 w-px bg-white/15 sm:block" />
+
+                        <div className="flex flex-col gap-1">
+                            <span className="text-3xl font-bold tracking-tight text-[#7DE49A] sm:text-4xl">{developmentMunicipalityCount}</span>
+                            <span className="text-xs font-medium text-white/60 sm:text-sm">Municípios no catálogo</span>
                         </div>
                     </div>
 

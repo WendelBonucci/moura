@@ -1,4 +1,4 @@
-import { developments, describeDevelopment, developmentCommercialNotice } from "@/lib/developments";
+import { developments, describeDevelopment, developmentCommercialNotice, developmentMunicipalityCount } from "@/lib/developments";
 import { contactInfo } from "@/lib/contact-info";
 import { privacySummary } from "@/lib/privacy";
 import { careerSummary } from "@/lib/careers";
@@ -7,6 +7,7 @@ import { customerFaq, formatCustomerFaq } from "@/lib/customer-faq";
 
 export const CHATBOT_KNOWLEDGE = `
 Empresa: Moura Urbanismo, atuação no mercado imobiliário há mais de duas décadas, conforme a página Sobre Nós. Atua em diferentes regiões do Ceará, incluindo Quixadá, Redenção, Acaraú, Ibiapina, Ipu, Fortaleza e região metropolitana. Esses municípios representam a atuação histórica, não disponibilidade atual.
+A página Sobre Nós apresenta missão, visão, valores (integridade, comprometimento, valorização humana, superação de resultados, melhoria contínua, inovação e sustentabilidade), história, presença regional e acesso à página Trabalhe Conosco. O catálogo atual reúne ${developments.length} empreendimentos, ${developmentMunicipalityCount} municípios e ${new Set(developments.map(({ region }) => region)).size} regiões comerciais. Esses totais não são números históricos de entregas nem disponibilidade de lotes.
 Empreendimentos em destaque no catálogo do site:
 ${developments.map((development) => describeDevelopment(development)).join("\n\n")}
 ${developmentCommercialNotice}

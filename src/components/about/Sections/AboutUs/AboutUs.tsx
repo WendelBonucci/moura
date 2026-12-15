@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import AboutPresence from "../Presence/AboutPresence";
 import { motion, useReducedMotion } from "motion/react";
 import {
     ArrowRight, ArrowUpRight, Award, BadgeCheck, Building2, ChartNoAxesCombined, Handshake, HeartHandshake, Leaf, Lightbulb, ShieldCheck, Target, TrendingUp, Users, type LucideIcon,
@@ -99,7 +100,7 @@ export default function AboutUs() {
         <section
             id="sobre-a-moura"
             aria-labelledby="about-us-title"
-            className="w-full overflow-hidden bg-white text-[#0F1F17]">
+            className="w-full bg-white text-[#0F1F17]">
 
             <div className="mx-auto w-full max-w-360 px-4 pt-20 pb-20 sm:px-6 sm:pt-24 sm:pb-24 lg:px-10 lg:pt-32 lg:pb-28 xl:px-12">
                 <div className="grid items-start gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
@@ -151,48 +152,15 @@ export default function AboutUs() {
                         transition={{ ...transition, delay: reduceMotion ? 0 : 0.1, }}
                         className="space-y-6 text-[15px] leading-8 text-[#59675D] sm:text-base">
                         <p>
-                            A{" "}
-                            <strong className="font-semibold text-[#1E3A2E]">
-                                Moura Empreendimentos e Negócios Imobiliários
-                            </strong>{" "}
-                            construiu sua trajetória sobre fundamentos que permanecem
-                            essenciais ao longo de sua história: experiência,
-                            credibilidade e compromisso com o desenvolvimento
-                            das regiões onde atua.
+                            A <strong className="font-semibold text-[#1E3A2E]">Moura Empreendimentos e Negócios Imobiliários</strong> atua há mais de duas décadas no mercado imobiliário cearense, desenvolvendo empreendimentos com foco em planejamento, responsabilidade e credibilidade.
                         </p>
 
                         <p>
-                            Com mais de duas décadas de presença no mercado imobiliário,
-                            a empresa se destaca pela expansão de seus negócios,
-                            pela realização de projetos e pela busca constante
-                            por oportunidades capazes de transformar o cenário
-                            urbano e econômico dos municípios cearenses.
+                            Nossa trajetória inclui projetos em Quixadá, Redenção, Acaraú, Ibiapina e Ipu, além da capital e da Região Metropolitana de Fortaleza. Essa experiência reúne diferentes realidades e necessidades de famílias, comunidades e investidores.
                         </p>
 
                         <p>
-                            Nossa atuação alcança diferentes regiões do Ceará,
-                            incluindo municípios como{" "}
-                            <strong className="font-semibold text-[#1E3A2E]">
-                                Quixadá, Redenção, Acaraú, Ibiapina e Ipu
-                            </strong>
-                            , além de localidades da capital e da Região
-                            Metropolitana de Fortaleza.
-                        </p>
-
-                        <p>
-                            Ao longo dessa jornada, consolidamos um portfólio
-                            de empreendimentos que representa nossa dedicação
-                            ao planejamento, à valorização imobiliária e à
-                            criação de novas possibilidades para famílias,
-                            comunidades e investidores.
-                        </p>
-
-                        <p>
-                            Acreditamos que cada novo empreendimento representa
-                            mais do que um investimento em infraestrutura:
-                            é uma oportunidade de contribuir para o crescimento
-                            de uma região, incentivar seu desenvolvimento
-                            e participar da construção de novas histórias.
+                            A partir desse conhecimento regional, buscamos desenvolver projetos que contribuam para o crescimento urbano e ofereçam novas possibilidades de moradia e investimento.
                         </p>
 
                         <div className="mt-9 rounded-2xl border border-[#DDE9DF] bg-[#F5FAF6] p-6 sm:p-8">
@@ -252,6 +220,8 @@ export default function AboutUs() {
                     })}
                 </div>
             </div>
+
+            <AboutPresence />
 
             <div className="bg-[#F2F7F3]">
                 <div className="mx-auto w-full max-w-360 px-4 py-20 sm:px-6 sm:py-24 lg:px-10 lg:py-28 xl:px-12">
