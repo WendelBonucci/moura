@@ -9,6 +9,7 @@ type Development = {
     id: number;
     name: string;
     image: string;
+    imagePlaceholder?: boolean;
     description: string;
     location?: string;
     category: string;
@@ -39,12 +40,138 @@ const developments: Development[] = [
     },
     {
         id: 3,
-        name: "Recanto da Serra",
+        name: "Condomínio Recanto da Serra",
         image: "/images/recantodaSerra.png",
-        description:
-            "Um empreendimento que valoriza o contato com a natureza e oferece novas oportunidades para construir o seu futuro.",
-        category: "Empreendimento imobiliário",
+        description: "Condomínio fechado próximo à entrada de Aracoiaba.",
+        location: "Aracoiaba - CE",
+        category: "Condomínio fechado",
         badge: "Conheça o empreendimento",
+    },
+    {
+        id: 4,
+        name: "Águas do Vale",
+        image: "/images/canoaResidence.png",
+        imagePlaceholder: true,
+        description: "Excelente localização e infraestrutura completa.",
+        location: "Guaiúba - CE",
+        category: "Loteamento",
+    },
+    {
+        id: 5,
+        name: "Residencial Buriti",
+        image: "/images/caminhodaPraia.png",
+        imagePlaceholder: true,
+        description: "Loteamento planejado com lotes a partir de 150m².",
+        location: "Pacajus - CE",
+        category: "Loteamento",
+    },
+    {
+        id: 6,
+        name: "Residencial Boa Vista II",
+        image: "/images/canoaResidence.png",
+        imagePlaceholder: true,
+        description: "Lotes planejados em excelente localização.",
+        location: "Cascavel - CE",
+        category: "Loteamento",
+    },
+    {
+        id: 7,
+        name: "Planalto Aquiraz",
+        image: "/images/caminhodaPraia.png",
+        imagePlaceholder: true,
+        description: "Localizado às margens da CE-040.",
+        location: "Aquiraz - CE",
+        category: "Loteamento",
+    },
+    {
+        id: 8,
+        name: "Residencial Uirapuru",
+        image: "/images/canoaResidence.png",
+        imagePlaceholder: true,
+        description: "Localizado próximo ao Jardim do Éden.",
+        location: "Pacatuba - CE",
+        category: "Loteamento",
+    },
+    {
+        id: 9,
+        name: "Aeroporto São Benedito",
+        image: "/images/caminhodaPraia.png",
+        imagePlaceholder: true,
+        description: "Loteamento pronto para construir com lotes a partir de 150m².",
+        location: "São Benedito - CE",
+        category: "Loteamento",
+    },
+    {
+        id: 10,
+        name: "Sol Nascente",
+        image: "/images/canoaResidence.png",
+        imagePlaceholder: true,
+        description: "Próximo à Cohab, com obras concluídas e pronto para construir.",
+        location: "Cascavel - CE",
+        category: "Loteamento",
+    },
+    {
+        id: 11,
+        name: "Sol Nascente Exp.",
+        image: "/images/caminhodaPraia.png",
+        imagePlaceholder: true,
+        description: "Lotes planejados e ótima localização.",
+        location: "Cascavel - CE",
+        category: "Loteamento",
+    },
+    {
+        id: 12,
+        name: "Aeroporto Crateús",
+        image: "/images/canoaResidence.png",
+        imagePlaceholder: true,
+        description: "Infraestrutura completa e lotes prontos para construir.",
+        location: "Crateús - CE",
+        category: "Loteamento",
+    },
+    {
+        id: 13,
+        name: "Tamboril Ville",
+        image: "/images/caminhodaPraia.png",
+        imagePlaceholder: true,
+        description: "Lotes a partir de 150m² prontos para construir.",
+        location: "Tamboril - CE",
+        category: "Loteamento",
+    },
+    {
+        id: 14,
+        name: "Brisas da Mina",
+        image: "/images/canoaResidence.png",
+        imagePlaceholder: true,
+        description: "Lotes planejados com excelente localização e infraestrutura.",
+        location: "Ipu - CE",
+        category: "Loteamento",
+    },
+    {
+        id: 15,
+        name: "Mirante Nova Russas",
+        image: "/images/caminhodaPraia.png",
+        imagePlaceholder: true,
+        description: "Lotes a partir de 150m² prontos para construir.",
+        location: "Nova Russas - CE",
+        category: "Loteamento",
+    },
+    {
+        id: 16,
+        name: "Nova Russas II",
+        image: "/images/canoaResidence.png",
+        imagePlaceholder: true,
+        description: "Infraestrutura completa e lotes prontos para construir.",
+        location: "Nova Russas - CE",
+        category: "Loteamento",
+    },
+    {
+        id: 17,
+        name: "Cidade Universitária Leste",
+        image: "/images/caminhodaPraia.png",
+        imagePlaceholder: true,
+        description: "Localização estratégica próxima à BR-226 e universidade.",
+        location: "Crateús - CE",
+        category: "Loteamento",
     },
 ];
 
@@ -147,14 +274,14 @@ export default function CardsDevelopment() {
                             initial={{ opacity: 0, y: reduceMotion ? 0 : 30, }}
                             whileInView={{ opacity: 1, y: 0, }}
                             viewport={{ once: true, amount: 0.12 }}
-                            transition={{ duration: reduceMotion ? 0 : 0.6, delay: reduceMotion ? 0 : index * 0.1, ease: "easeOut", }}
+                            transition={{ duration: reduceMotion ? 0 : 0.6, delay: reduceMotion ? 0 : (index % 3) * 0.1, ease: "easeOut", }}
                             whileHover={reduceMotion ? undefined : { y: -6 }}
                             className="group flex h-full flex-col overflow-hidden rounded-3xl border border-[#DFE8E0] bg-white shadow-[0_8px_35px_rgba(15,31,23,0.035)] transition-colors duration-300 hover:border-[#B8D7BE]">
 
                             <div className="relative h-60 overflow-hidden sm:h-65">
                                 <Image
                                     src={development.image}
-                                    alt={`Imagem do empreendimento ${development.name}`}
+                                    alt={development.imagePlaceholder ? "Imagem ilustrativa de empreendimento" : `Imagem do empreendimento ${development.name}`}
                                     fill
                                     sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
                                     className="object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transform-none" />
@@ -165,10 +292,10 @@ export default function CardsDevelopment() {
                                     {development.category}
                                 </span>
 
-                                {development.badge && (
+                                {(development.imagePlaceholder || development.badge) && (
                                     <span className="absolute bottom-5 left-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#0F1F17]/70 px-3.5 py-2 text-xs font-medium text-white backdrop-blur-md">
                                         <span className="h-1.5 w-1.5 rounded-full bg-[#0BDA51]" />
-                                        {development.badge}
+                                        {development.imagePlaceholder ? "Imagem ilustrativa" : development.badge}
                                     </span>
                                 )}
                             </div>
