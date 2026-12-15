@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import { X } from "lucide-react";
+import { LockKeyhole, X } from "lucide-react";
 import Link from "next/link";
 
 type LoginModalProps = {
@@ -134,7 +134,11 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
                     Autenticação disponível em breve
                 </p>
 
-                <div className="mt-8 border-t border-gray-100 pt-5">
+                <div className="mt-3 flex justify-center">
+                    <Link href="/admin" prefetch={false} onClick={onClose} className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-gray-500 transition-colors hover:text-[#348B4C] focus-visible:text-[#348B4C]"><LockKeyhole size={12} aria-hidden="true" /> Entrar como ADM</Link>
+                </div>
+
+                <div className="mt-6 border-t border-gray-100 pt-5">
                     <p className="text-center text-xs leading-relaxed text-gray-400">
                         A área do cliente está em desenvolvimento. Consulte nossa <Link href="/politica-de-privacidade" onClick={onClose} className="font-semibold text-[#348B4C] underline underline-offset-2">Política de Privacidade</Link>.
                     </p>

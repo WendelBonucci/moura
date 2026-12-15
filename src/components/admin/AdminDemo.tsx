@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Activity, ArrowLeft, ArrowRight, BarChart3, BriefcaseBusiness, Building2, CheckCircle2, ChevronDown, CircleDollarSign, Eye, FileText, Globe, LayoutDashboard, LockKeyhole, LogOut, Mail, MessageCircle, MousePointerClick, Search, ShieldCheck, TrendingUp, Users, X } from "lucide-react";
@@ -46,6 +46,8 @@ function Distribution({ title, rows }: { title: string; rows: { label: string; v
 
 export default function AdminDemo() {
     const [entered, setEntered] = useState(false);
+    const [password, setPassword] = useState("");
+    const [passwordError, setPasswordError] = useState(false);
     const [tab, setTab] = useState<Tab>("overview");
     const [period, setPeriod] = useState<Period>("30");
     const [messages, setMessages] = useState(demoMessages);
@@ -70,8 +72,21 @@ export default function AdminDemo() {
         setSelectedId(null);
     }
 
+    function enterDemo(event: FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+        if (password !== "moura.online") {
+            setPasswordError(true);
+            return;
+        }
+        setPassword("");
+        setPasswordError(false);
+        setEntered(true);
+    }
+
     function exitDemo() {
         setEntered(false);
+        setPassword("");
+        setPasswordError(false);
         setTab("overview");
         setPeriod("30");
         setMessages(demoMessages);
@@ -89,8 +104,15 @@ export default function AdminDemo() {
                 <div className="mx-auto mt-8 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EAF6ED] text-[#348B4C]"><LockKeyhole size={26} aria-hidden="true" /></div>
                 <h1 className="mt-5 text-center text-2xl font-bold tracking-tight text-[#0F1F17]">Área administrativa</h1>
                 <p className="mt-3 text-center text-sm leading-7 text-[#647168]">Conheça o protótipo da central de gestão digital da Moura.</p>
-                <div className="mt-6 flex items-start gap-3 rounded-xl border border-[#D8E8DB] bg-[#F6F9F6] p-4 text-xs leading-6 text-[#53675A]"><ShieldCheck size={20} className="mt-0.5 shrink-0 text-[#348B4C]" aria-hidden="true" /><p>Modo demonstrativo público, sem autenticação. Todos os indicadores, vendas e mensagens são fictícios. Não insira credenciais ou informações reais.</p></div>
-                <button type="button" onClick={() => setEntered(true)} className="mt-7 inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-3 rounded-xl bg-[#1E3A2E] px-5 py-3 text-sm font-bold text-white hover:bg-[#2E7D45]">Entrar na demonstração <ArrowRight size={18} aria-hidden="true" /></button>
+                <div className="mt-6 flex items-start gap-3 rounded-xl border border-[#D8E8DB] bg-[#F6F9F6] p-4 text-xs leading-6 text-[#53675A]"><ShieldCheck size={20} className="mt-0.5 shrink-0 text-[#348B4C]" aria-hidden="true" /><p>Acesso demonstrativo com senha de teste, validada apenas no navegador. Não é autenticação real. Todos os indicadores, vendas e mensagens são fictícios.</p></div>
+                <form onSubmit={enterDemo} className="mt-7 space-y-4">
+                    <div>
+                        <label htmlFor="admin-demo-password" className="mb-2 block text-sm font-semibold text-[#1E3A2E]">Senha de acesso</label>
+                        <input id="admin-demo-password" type="password" value={password} onChange={(event) => { setPassword(event.target.value); setPasswordError(false); }} required maxLength={100} autoComplete="off" placeholder="Digite a senha de teste" aria-invalid={passwordError} aria-describedby={passwordError ? "admin-demo-error" : undefined} className="min-h-12 w-full rounded-xl border border-[#D8E8DB] bg-[#F8FAF8] px-4 py-3 text-sm text-[#0F1F17] outline-none focus:border-[#348B4C] focus:ring-2 focus:ring-[#348B4C]/20 select-text" />
+                        {passwordError && <p id="admin-demo-error" role="alert" className="mt-2 text-sm text-red-700">Senha incorreta. Tente novamente.</p>}
+                    </div>
+                    <button type="submit" className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-3 rounded-xl bg-[#1E3A2E] px-5 py-3 text-sm font-bold text-white hover:bg-[#2E7D45]">Entrar no painel <ArrowRight size={18} aria-hidden="true" /></button>
+                </form>
                 <p className="mt-5 text-center text-xs text-[#647168]">Autenticação e permissões serão integradas posteriormente.</p>
             </section>
         </div>
