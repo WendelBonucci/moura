@@ -1,4 +1,5 @@
 import { developments } from "@/lib/developments";
+import { customerFaq, formatCustomerFaq } from "@/lib/customer-faq";
 import type { ChatIntent, QuickQuestion } from "./chatbot.types";
 
 export const CHATBOT_CONFIG = {
@@ -106,7 +107,7 @@ export const CHAT_INTENTS: ChatIntent[] = [
             "fatura",
         ],
         response:
-            "Para consultar boletos, vencimentos ou solicitar segunda via, fale com nossa equipe pelo WhatsApp (85) 3467-5705. Por segurança, não envie documentos ou dados bancários por aqui.",
+            [...customerFaq.filter((item) => item.question === "2ª Via de Boleto").map(formatCustomerFaq), "Por segurança, não envie documentos ou dados bancários por aqui."].join("\n\n"),
         priority: 5,
     },
     {

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { customerFaq } from "@/lib/customer-faq";
 import { ArrowRight, Building2, CheckCircle2, MapPin, MessageCircle, Plus, ShieldCheck } from "lucide-react";
 
 const benefits = [
@@ -7,96 +8,19 @@ const benefits = [
     { icon: ShieldCheck, title: "Experiência de mercado", description: "Mais de duas décadas de atuação no mercado imobiliário." },
 ];
 
-function ContactPhone({ secondary = false }: { secondary?: boolean }) {
-    return (
-        <Link href={secondary ? "tel:+558531085454" : "tel:+558534675705"} className="font-semibold text-[#1E3A2E] underline decoration-[#B8D7BE] underline-offset-3 hover:text-[#348B4C] focus-visible:outline-2 focus-visible:outline-[#348B4C]">
-            {secondary ? "(85) 3108-5454" : "(85) 3467-5705"}
-        </Link>
-    );
-}
+function FaqText({ text }: { text: string }) {
+    const parts = text.split(/(\*\*[^*]+\*\*|WhatsApp \(85\) 3467-5705|\(85\) (?:3467-5705|3108-5454))/g);
 
-const questions = [
-    {
-        question: "Termo de Construção",
-        answer: (
-            <>
-                <p>Para solicitar o Termo de Construção do seu lote, é necessário cumprir os seguintes requisitos:</p>
-                <ul className="list-disc space-y-2 pl-5">
-                    <li>Ter no mínimo <strong>12 parcelas pagas</strong>.</li>
-                    <li>Agendar a visita de um encarregado de manutenção para demarcar o lote.</li>
-                    <li>Entrar em contato com a empresa pelo telefone <ContactPhone />, solicitando o termo.</li>
-                </ul>
-                <p><strong>Prazo médio:</strong> 30 dias após o agendamento.</p>
-            </>
-        ),
-    },
-    {
-        question: "Termo de Minuta",
-        answer: (
-            <>
-                <p>Para solicitar o Termo de Minuta, é necessário:</p>
-                <ul className="list-disc space-y-2 pl-5">
-                    <li>Estar com o financiamento do terreno quitado.</li>
-                    <li>Efetuar o pagamento da taxa para confecção do termo.</li>
-                    <li>Entrar em contato com a Moura pelos telefones <ContactPhone /> ou <ContactPhone secondary /> e solicitar o documento.</li>
-                </ul>
-                <p><strong>Prazo médio de confecção:</strong> 7 dias úteis após a solicitação.</p>
-                <p><strong>Validade da minuta:</strong> 30 dias.</p>
-            </>
-        ),
-    },
-    {
-        question: "Transferência de Titularidade",
-        answer: (
-            <>
-                <p>Para realizar a transferência de titularidade do seu lote, é necessário:</p>
-                <ul className="list-disc space-y-2 pl-5">
-                    <li>Estar com o financiamento do lote em dia.</li>
-                    <li>Efetuar o pagamento da taxa para confecção do termo.</li>
-                    <li>Apresentar cópias do RG, CPF, comprovante de endereço, certidão de casamento e documentação do cônjuge.</li>
-                    <li>Entrar em contato com a Moura pelos telefones <ContactPhone /> ou <ContactPhone secondary />.</li>
-                </ul>
-                <p><strong>Prazo médio:</strong> 7 dias úteis após a solicitação.</p>
-            </>
-        ),
-    },
-    {
-        question: "2ª Via de Boleto",
-        answer: (
-            <>
-                <p>Os boletos do seu carnê têm validade de <strong>30 dias após o vencimento</strong>.</p>
-                <p>Para solicitar a impressão da segunda via, entre em contato com a empresa pelo telefone <ContactPhone /> ou pelo <Link href="https://wa.me/558534675705" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#1E3A2E] underline underline-offset-3 hover:text-[#348B4C]">WhatsApp (85) 3467-5705</Link>.</p>
-            </>
-        ),
-    },
-    {
-        question: "IPTU",
-        answer: (
-            <>
-                <p>É obrigação do cliente transferir o IPTU para seu nome. Com a cópia autenticada do contrato e os documentos pessoais, solicite a alteração de proprietário na SEFIN.</p>
-                <p>O cliente também é responsável por manter o pagamento dos impostos do terreno em dia.</p>
-            </>
-        ),
-    },
-    {
-        question: "Reajuste de Carnê",
-        answer: (
-            <>
-                <p>Os carnês são emitidos a cada <strong>12 meses</strong>, com reajuste pelo índice <strong>IGP-M</strong>.</p>
-                <p>Para evitar atrasos na entrega, mantenha seu cadastro sempre atualizado. Caso o carnê não chegue em até 5 dias úteis, entre em contato com a Moura.</p>
-            </>
-        ),
-    },
-    {
-        question: "Contrato",
-        answer: (
-            <>
-                <p>Nossos contratos são assinados digitalmente pela plataforma <strong>ClickSign</strong>. Você receberá o link de acesso por WhatsApp ou e-mail.</p>
-                <p>Após a assinatura de todas as partes, será possível baixar o contrato assinado.</p>
-            </>
-        ),
-    },
-];
+    return <>{parts.map((part, index) => {
+        if (part.startsWith("**") && part.endsWith("**")) return <strong key={index}>{part.slice(2, -2)}</strong>;
+        if (part === "WhatsApp (85) 3467-5705" || part === "(85) 3467-5705" || part === "(85) 3108-5454") {
+            const isWhatsApp = part.startsWith("WhatsApp");
+            const href = isWhatsApp ? "https://wa.me/558534675705" : part.includes("3108") ? "tel:+558531085454" : "tel:+558534675705";
+            return <Link key={index} href={href} target={isWhatsApp ? "_blank" : undefined} rel={isWhatsApp ? "noopener noreferrer" : undefined} className="font-semibold text-[#1E3A2E] underline decoration-[#B8D7BE] underline-offset-3 hover:text-[#348B4C] focus-visible:outline-2 focus-visible:outline-[#348B4C]">{part}</Link>;
+        }
+        return part;
+    })}</>;
+}
 
 const whatsapp = "https://wa.me/558534675705";
 
@@ -133,10 +57,14 @@ export default function DevelopmentGuide() {
                         <Link href={whatsapp} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 rounded-lg text-sm font-semibold text-[#348B4C] hover:text-[#1E3A2E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#348B4C]">Falar com nossa equipe <ArrowRight size={17} aria-hidden="true" /></Link>
                     </div>
                     <div className="flex flex-col gap-3">
-                        {questions.map(({ question, answer }) => (
+                        {customerFaq.map(({ question, intro, steps, details }) => (
                             <details key={question} className="group rounded-2xl border border-[#DFE8E0] bg-white open:border-[#B8D7BE]">
                                 <summary className="flex min-h-15 cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-5 py-4 text-sm font-semibold text-[#0F1F17] focus-visible:outline-2 focus-visible:outline-[#348B4C] sm:px-6 sm:text-base [&::-webkit-details-marker]:hidden">{question}<Plus size={20} aria-hidden="true" className="shrink-0 text-[#348B4C] transition-transform group-open:rotate-45 motion-reduce:transition-none" /></summary>
-                                <div className="space-y-3 border-t border-[#E8EEE9] px-5 py-5 text-sm leading-7 text-[#647168] sm:px-6 [&_strong]:font-semibold [&_strong]:text-[#1E3A2E]">{answer}</div>
+                                <div className="space-y-3 border-t border-[#E8EEE9] px-5 py-5 text-sm leading-7 text-[#647168] sm:px-6 [&_strong]:font-semibold [&_strong]:text-[#1E3A2E]">
+                                    <p><FaqText text={intro} /></p>
+                                    {steps && <ul className="list-disc space-y-2 pl-5">{steps.map((step) => <li key={step}><FaqText text={step} /></li>)}</ul>}
+                                    {details.map((detail) => <p key={detail}><FaqText text={detail} /></p>)}
+                                </div>
                             </details>
                         ))}
                     </div>
