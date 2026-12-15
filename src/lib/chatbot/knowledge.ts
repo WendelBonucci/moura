@@ -1,4 +1,4 @@
-import { developments } from "@/lib/developments";
+import { developments, describeDevelopment, developmentCommercialNotice } from "@/lib/developments";
 import { contactInfo } from "@/lib/contact-info";
 import { privacySummary } from "@/lib/privacy";
 import { blogPosts } from "@/lib/blog-posts";
@@ -7,8 +7,9 @@ import { customerFaq, formatCustomerFaq } from "@/lib/customer-faq";
 export const CHATBOT_KNOWLEDGE = `
 Empresa: Moura Urbanismo, atuação no mercado imobiliário há mais de duas décadas, conforme a página Sobre Nós. Atua em diferentes regiões do Ceará, incluindo Quixadá, Redenção, Acaraú, Ibiapina, Ipu, Fortaleza e região metropolitana. Esses municípios representam a atuação histórica, não disponibilidade atual.
 Empreendimentos em destaque no catálogo do site:
-${developments.map(({ name, category, location, municipality, region, description }) => `- ${name}: ${category}. Localização: ${location ?? "não informada no catálogo"}. Município: ${municipality}. Região comercial: ${region}. ${description}`).join("\n")}
-As páginas detalhadas dos empreendimentos ainda estão em desenvolvimento. Informe metragens e características apenas quando constarem expressamente no catálogo. Preços, estoque, condições específicas de parcelamento e detalhes não publicados precisam ser confirmados com a equipe. Os prazos médios de atendimento publicados no FAQ abaixo podem ser informados.
+${developments.map((development) => describeDevelopment(development)).join("\n\n")}
+${developmentCommercialNotice}
+A infraestrutura divulgada não é garantia de obra concluída; use percentuais somente quando informados e com ressalva de atualização. O catálogo não é estoque em tempo real. A parcela inicial não é preço total nem simulação personalizada; não multiplique a parcela pelo prazo para inferir o preço do terreno. Quando houver divergência (Brisas da Mina, Recanto da Serra e identificação de Caminhos da Praia Exp.), informe a divergência e encaminhe para confirmação. Cidade Universitária e Cidade Universitária Leste, assim como Sol Nascente e Sol Nascente Exp., são empreendimentos distintos.
 Procedimentos de atendimento ao cliente (FAQ oficial informado pela equipe):
 ${customerFaq.map((item) => `${item.question}:\n${formatCustomerFaq(item)}`).join("\n\n")}
 Blog do site: artigos demonstrativos sobre construção, investimentos, mercado imobiliário, documentação e qualidade de vida. Temas disponíveis: ${blogPosts.map(({ title }) => title).join("; ")}. Não trate os artigos como promessa de valorização ou aconselhamento personalizado.

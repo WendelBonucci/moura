@@ -1,9 +1,12 @@
 import { customerFaq, formatCustomerFaq } from "@/lib/customer-faq";
+import { developments, describeDevelopment, developmentCommercialNotice } from "@/lib/developments";
 import { CHAT_INTENTS, QUICK_QUESTIONS } from "@/components/layout/ChatBot/chatbot.data";
 import { normalizeText } from "@/components/layout/ChatBot/chatbot.utils";
 
 export function getKeywordResponse(message: string, hasHistory = false): string | null {
     const normalized = normalizeText(message);
+    const development = developments.find((item) => [item.name, ...item.aliases].some((alias) => normalizeText(alias) === normalized));
+    if (development) return `${describeDevelopment(development)}\n\n${developmentCommercialNotice}\n\nPara confirmar, fale com a equipe pelo WhatsApp (85) 3467-5705.`;
     const faq = customerFaq.find((item) => [item.question, ...item.aliases].some((alias) => normalizeText(alias) === normalized));
     if (faq && (!hasHistory || normalized === normalizeText(faq.question))) return `${formatCustomerFaq(faq)}${faq.question === "Transferência de Titularidade" || faq.question === "2ª Via de Boleto" ? "\n\nPor segurança, não envie documentos ou dados pessoais por aqui." : ""}`;
     const question = QUICK_QUESTIONS.find((item) => normalizeText(item.question) === normalized);

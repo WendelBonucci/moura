@@ -95,7 +95,7 @@ export const CHAT_INTENTS: ChatIntent[] = [
             "quanto custa",
         ],
         response:
-            "Os valores e as condições de pagamento precisam ser confirmados com nossa equipe. Você já tem algum empreendimento em mente?",
+            "O catálogo apresenta parcelas iniciais e prazos de financiamento anunciados, que variam conforme o empreendimento. As condições precisam ser confirmadas com nossa equipe. Qual empreendimento você gostaria de consultar?",
         priority: 4,
     },
     {

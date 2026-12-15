@@ -2,10 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowRight, Building2, CalendarDays, CheckCircle2, Clock3, MapPin, Search, X, } from "lucide-react";
+import { ArrowRight, Building2, CheckCircle2, MapPin, Search, X, } from "lucide-react";
 
-import { developments, developmentRegions, filterDevelopments, type Development, type DevelopmentRegion } from "@/lib/developments";
+import { developments, developmentRegions, filterDevelopments, formatDevelopmentPrice, developmentCommercialNotice, type Development, type DevelopmentRegion } from "@/lib/developments";
 
 export default function CardsDevelopment() {
     const [selectedDevelopment, setSelectedDevelopment] =
@@ -19,6 +20,7 @@ export default function CardsDevelopment() {
 
     const reduceMotion = useReducedMotion();
     const closeButtonRef = useRef<HTMLButtonElement>(null);
+    const dialogRef = useRef<HTMLDivElement>(null);
     const previousFocusRef = useRef<HTMLElement | null>(null);
 
     const closeModal = () => setSelectedDevelopment(null);
@@ -48,9 +50,11 @@ export default function CardsDevelopment() {
                 return;
             }
 
-            if (event.key === "Tab") {
-                event.preventDefault();
-                closeButtonRef.current?.focus();
+            if (event.key === "Tab" && dialogRef.current) {
+                const elements = Array.from(dialogRef.current.querySelectorAll<HTMLElement>('button:not([disabled]), a[href]'));
+                const first = elements[0], last = elements[elements.length - 1];
+                if (first && last && event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+                else if (first && last && !event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
             }
         };
 
@@ -207,6 +211,11 @@ export default function CardsDevelopment() {
                                     </div>
                                 </div>
 
+                                <div className="mt-5 rounded-xl bg-[#F6F9F6] p-4">
+                                    <p className="text-xs font-medium text-[#647168]">{development.monthlyCents !== null ? "Parcelas anunciadas a partir de" : "Parcela inicial"}</p>
+                                    <p className="mt-1 text-xl font-bold text-[#1E3A2E]">{development.monthlyCents !== null ? formatDevelopmentPrice(development.monthlyCents) + "/mês" : "Sob consulta"}</p>
+                                    <p className="mt-1 text-xs text-[#647168]">Até {development.maxInstallments}x{development.minArea !== null ? " · A partir de " + development.minArea + " m²" : ""}</p>
+                                </div>
                                 <button
                                     type="button"
                                     onClick={() => openModal(development)}
@@ -227,8 +236,7 @@ export default function CardsDevelopment() {
                     transition={{ duration: reduceMotion ? 0 : 0.6 }}
                     className="mt-12 flex flex-col items-center gap-3 text-center">
                     <p className="text-sm leading-7 text-[#647168]">
-                        Estamos preparando novas experiências para apresentar
-                        cada empreendimento com ainda mais detalhes.
+                        {developmentCommercialNotice}
                     </p>
                 </motion.div>
             </div>
@@ -248,6 +256,7 @@ export default function CardsDevelopment() {
                             className="absolute inset-0 h-full w-full cursor-default bg-[#0F1F17]/70 backdrop-blur-sm" />
 
                         <motion.div
+                            ref={dialogRef}
                             role="dialog"
                             aria-modal="true"
                             aria-labelledby="development-modal-title"
@@ -256,7 +265,7 @@ export default function CardsDevelopment() {
                             animate={{ opacity: 1, y: 0, scale: 1, }}
                             exit={{ opacity: 0, y: reduceMotion ? 0 : 12, scale: reduceMotion ? 1 : 0.97, }}
                             transition={{ duration: reduceMotion ? 0 : 0.3, ease: "easeOut", }}
-                            className="relative z-10 w-full max-w-115 overflow-hidden rounded-3xl bg-white p-7 text-center shadow-2xl sm:p-9">
+                            className="relative z-10 w-full max-w-145 max-h-[calc(100dvh-48px)] overflow-y-auto rounded-3xl bg-white p-7 shadow-2xl sm:p-9">
 
                             <button
                                 ref={closeButtonRef}
@@ -267,42 +276,23 @@ export default function CardsDevelopment() {
                                 <X size={19} aria-hidden="true" />
                             </button>
 
-                            <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-3xl bg-[#EAF6ED] text-[#348B4C]">
-                                <Clock3 size={36} strokeWidth={1.6} aria-hidden="true" />
+                            <span className="inline-flex rounded-full bg-[#EAF6ED] px-3 py-2 text-xs font-semibold text-[#348B4C]">{selectedDevelopment.category}</span>
+                            <h2 id="development-modal-title" className="mt-5 pr-6 text-2xl font-bold tracking-tight text-[#0F1F17] sm:text-3xl">{selectedDevelopment.name}</h2>
+                            <p className="mt-2 flex items-center gap-2 text-sm text-[#53675A]"><MapPin size={17} aria-hidden="true" /> {selectedDevelopment.location}</p>
+                            <p id="development-modal-description" className="mt-4 text-sm leading-7 text-[#647168]">{selectedDevelopment.description}</p>
+                            <div className="mt-5 grid grid-cols-2 gap-3 rounded-2xl bg-[#F6F9F6] p-4 text-sm text-[#53675A]">
+                                <div><p>Parcela anunciada</p><p className="mt-1 font-bold text-[#1E3A2E]">{selectedDevelopment.monthlyCents !== null ? "A partir de " + formatDevelopmentPrice(selectedDevelopment.monthlyCents) + "/mês" : "Sob consulta"}</p></div>
+                                <div><p>Financiamento</p><p className="mt-1 font-bold text-[#1E3A2E]">Até {selectedDevelopment.maxInstallments}x</p></div>
+                                <div><p>Metragem</p><p className="mt-1 font-bold text-[#1E3A2E]">{selectedDevelopment.minArea !== null ? "A partir de " + selectedDevelopment.minArea + " m²" : "Sob consulta"}</p></div>
+                                {selectedDevelopment.ownFinancing && <div><p>Modalidade anunciada</p><p className="mt-1 font-bold text-[#1E3A2E]">Financiamento próprio</p></div>}
                             </div>
-
-                            <span className="inline-flex items-center gap-2 rounded-full bg-[#F1F7F2] px-4 py-2 text-xs font-semibold text-[#348B4C]">
-                                <CalendarDays size={15} aria-hidden="true" />
-                                Em desenvolvimento
-                            </span>
-
-                            <h2 id="development-modal-title" className="mt-6 text-2xl font-bold tracking-tight text-[#0F1F17] sm:text-3xl">
-                                Estamos preparando novidades!
-                            </h2>
-
-                            <p id="development-modal-description" className="mt-4 text-sm leading-7 text-[#647168] sm:text-base">
-                                A página do empreendimento{" "}
-                                <strong className="font-semibold text-[#1E3A2E]">
-                                    {selectedDevelopment.name}
-                                </strong>{" "}
-                                ainda está em desenvolvimento.
-                                Em breve, você poderá conhecer todos os detalhes,
-                                características e informações do projeto.
-                            </p>
-
-                            <div className="mt-7 rounded-xl border border-[#DDE9DF] bg-[#F7FAF7] px-4 py-3">
-                                <p className="text-xs leading-6 text-[#647168]">
-                                    Agradecemos seu interesse e sua compreensão.
-                                </p>
-                            </div>
-
-                            <button
-                                type="button"
-                                onClick={closeModal}
-                                className="mt-7 inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#1E3A2E] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#2E7D45]" >
-                                Entendi, obrigado!
-                                <CheckCircle2 size={18} aria-hidden="true" />
-                            </button>
+                            {selectedDevelopment.landmarks.length > 0 && <div className="mt-5"><h3 className="font-semibold text-[#1E3A2E]">Localização e referências</h3><ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6 text-[#647168]">{selectedDevelopment.landmarks.map((item) => <li key={item}>{item}</li>)}</ul></div>}
+                            {selectedDevelopment.infrastructure.length > 0 && <div className="mt-5"><h3 className="font-semibold text-[#1E3A2E]">Infraestrutura divulgada</h3><div className="mt-3 flex flex-wrap gap-2">{selectedDevelopment.infrastructure.map((item) => <span key={item} className="rounded-full bg-[#EAF6ED] px-3 py-1.5 text-xs font-medium text-[#348B4C]">{item}</span>)}</div></div>}
+                            {selectedDevelopment.workStatus && <p className="mt-4 text-sm leading-6 text-[#53675A]"><strong>Andamento publicado:</strong> {selectedDevelopment.workStatus}</p>}
+                            {selectedDevelopment.sourceNote && <p className="mt-4 rounded-xl bg-[#F6F9F6] p-3 text-xs leading-6 text-[#53675A]">{selectedDevelopment.sourceNote}</p>}
+                            <p className="mt-5 text-xs leading-6 text-[#647168]">{developmentCommercialNotice}</p>
+                            <Link href={selectedDevelopment.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex text-sm font-semibold text-[#348B4C] underline underline-offset-3">Consultar fonte oficial <ArrowRight size={16} className="ml-1" aria-hidden="true" /></Link>
+                            <Link href={`https://wa.me/558534675705?text=${encodeURIComponent("Olá! Gostaria de saber mais sobre " + selectedDevelopment.name + ".")}`} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#1E3A2E] px-5 py-3 text-sm font-semibold text-white hover:bg-[#2E7D45]">Consultar condições pelo WhatsApp <ArrowRight size={18} aria-hidden="true" /></Link>
                         </motion.div>
                     </div>
                 )}
