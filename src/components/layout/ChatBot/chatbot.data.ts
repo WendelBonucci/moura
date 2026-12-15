@@ -3,9 +3,10 @@ import { customerFaq, formatCustomerFaq } from "@/lib/customer-faq";
 import type { ChatIntent, QuickQuestion } from "./chatbot.types";
 
 export const CHATBOT_CONFIG = {
-    name: "Assistente Moura",
+    name: "MIA",
+    subtitle: "Moura Inteligência Artificial",
     welcome:
-        "Olá! Sou o assistente virtual da Moura Urbanismo. Você procura um terreno ou precisa de ajuda com algum atendimento?",
+        "Olá! Sou a MIA, assistente virtual da Moura Urbanismo. Você procura um terreno ou precisa de ajuda com algum atendimento?",
     fallback:
         "Não tenho essa informação no momento. Nossa equipe pode ajudar pelo WhatsApp (85) 3467-5705.",
 };

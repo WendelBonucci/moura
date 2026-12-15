@@ -2,6 +2,7 @@
 
 import { ArrowDown, ArrowUp, Bot, MessageCircle, RotateCcw, Sparkles, X } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useReducedMotion } from "motion/react";
 
 import { CHATBOT_CONFIG, QUICK_QUESTIONS } from "./chatbot.data";
 import Link from "next/link";
@@ -12,21 +13,70 @@ function createInitialMessage(): ChatMessage {
     return { id: "welcome", role: "assistant", content: CHATBOT_CONFIG.welcome };
 }
 
-function MessageText({ content }: { content: string }) {
+type RevealingResponse = { content: string; visibleCharacters: number };
+
+function MessageText({ content, visibleCharacters = content.length }: { content: string; visibleCharacters?: number }) {
     const paragraphs = content.split(/\n/);
+    let remaining = visibleCharacters;
+
     return (
         <div className="space-y-1.5 wrap-break-word">
             {paragraphs.map((line, index) => {
-                const bullet = /^\s*[-*]\s+/.test(line);
-                const parts = line.replace(/^\s*[-*]\s+/, "").split(/(\*\*[^*]+\*\*|\(85\) 3467-5705)/g);
-                return line.trim() ? (
-                    <p key={`${index}-${line}`} className={bullet ? "relative pl-3 before:absolute before:left-0 before:content-['•']" : "whitespace-pre-wrap"}>
-                        {parts.map((part, i) => part.startsWith("**") && part.endsWith("**") ? <strong key={i} className="font-semibold">{part.slice(2, -2)}</strong> : part === "(85) 3467-5705" ? <Link key={i} href="https://wa.me/558534675705" target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-2">{part}</Link> : part)}
+                const visible = Math.max(0, Math.min(line.length, remaining));
+                remaining -= line.length + 1;
+                const prefix = line.match(/^\s*[-*]\s+/)?.[0] ?? "";
+                if (!line.trim() || visible <= prefix.length) return null;
+
+                let available = visible - prefix.length;
+                const parts = line.slice(prefix.length).split(/(\*\*[^*]+\*\*|\(85\) (?:3467-5705|3108-5454))/g);
+
+                return (
+                    <p key={index} className={prefix ? "relative pl-3 whitespace-pre-wrap before:absolute before:left-0 before:content-['•']" : "whitespace-pre-wrap"}>
+                        {parts.map((part, i) => {
+                            const count = Math.max(0, Math.min(part.length, available));
+                            available -= part.length;
+                            if (!count) return null;
+
+                            if (part.startsWith("**") && part.endsWith("**")) return <strong key={i} className="font-semibold">{part.slice(2, Math.min(part.length - 2, count))}</strong>;
+                            if (count === part.length && visibleCharacters >= content.length && part === "(85) 3467-5705") return <Link key={i} href="https://wa.me/558534675705" target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-2">{part}</Link>;
+                            if (count === part.length && visibleCharacters >= content.length && part === "(85) 3108-5454") return <Link key={i} href="tel:+558531085454" className="font-semibold underline underline-offset-2">{part}</Link>;
+                            return part.slice(0, count);
+                        })}
                     </p>
-                ) : null;
+                );
             })}
         </div>
     );
+}
+
+function revealResponse(content: string, signal: AbortSignal, onProgress: (value: RevealingResponse) => void): Promise<void> {
+    return new Promise((resolve) => {
+        if (signal.aborted) { resolve(); return; }
+
+        const duration = Math.min(2600, Math.max(350, content.length * 7));
+        const startedAt = performance.now();
+        let timer: ReturnType<typeof setTimeout> | undefined;
+
+        const finish = () => {
+            if (timer !== undefined) clearTimeout(timer);
+            signal.removeEventListener("abort", finish);
+            resolve();
+        };
+
+        const tick = () => {
+            if (signal.aborted) { finish(); return; }
+
+            const progress = Math.min(1, (performance.now() - startedAt) / duration);
+            const visibleCharacters = Math.min(content.length, Math.max(1, Math.floor(progress * content.length)));
+            onProgress({ content, visibleCharacters });
+
+            if (progress >= 1) { finish(); return; }
+            timer = setTimeout(tick, 32);
+        };
+
+        signal.addEventListener("abort", finish, { once: true });
+        tick();
+    });
 }
 
 export default function ChatBot() {
@@ -34,6 +84,8 @@ export default function ChatBot() {
     const [input, setInput] = useState("");
     const [messages, setMessages] = useState<ChatMessage[]>([]);
     const [isTyping, setIsTyping] = useState(false);
+    const [revealingResponse, setRevealingResponse] = useState<RevealingResponse | null>(null);
+    const reduceMotion = useReducedMotion();
 
     const scrollRef = useRef<HTMLDivElement>(null);
     const inputRef = useRef<HTMLInputElement>(null);
@@ -42,11 +94,11 @@ export default function ChatBot() {
     useEffect(() => {
         if (!isOpen) return;
 
-        scrollRef.current?.scrollTo({
-            top: scrollRef.current.scrollHeight,
-            behavior: "smooth",
-        });
-    }, [messages, isTyping, isOpen]);
+        const container = scrollRef.current;
+        if (!container) return;
+        if (revealingResponse || reduceMotion) container.scrollTop = container.scrollHeight;
+        else container.scrollTo({ top: container.scrollHeight, behavior: "smooth" });
+    }, [messages, isTyping, isOpen, revealingResponse, reduceMotion]);
 
     useEffect(() => { if (isOpen) { inputRef.current?.focus(); } }, [isOpen]);
 
@@ -68,6 +120,14 @@ export default function ChatBot() {
         setInput("");
         setIsTyping(true);
 
+        async function showResponse(response: string) {
+            if (controller.signal.aborted) return;
+            if (!reduceMotion) await revealResponse(response, controller.signal, setRevealingResponse);
+            if (controller.signal.aborted || requestRef.current !== controller) return;
+            setRevealingResponse(null);
+            setMessages((current) => [...current, { id: crypto.randomUUID(), role: "assistant", content: response }]);
+        }
+
         try {
             const response = await fetch("/api/chat", {
                 method: "POST",
@@ -80,13 +140,14 @@ export default function ChatBot() {
             const data: ChatResponse = await response.json();
             if (typeof data.response !== "string" || !data.response.trim()) throw new Error("Resposta inválida.");
             if (controller.signal.aborted) return;
-            setMessages((current) => [...current, { id: crypto.randomUUID(), role: "assistant", content: data.response.trim() }]);
+            await showResponse(data.response.trim());
         } catch {
             if (controller.signal.aborted) return;
-            setMessages((current) => [...current, { id: crypto.randomUUID(), role: "assistant", content: "Não consegui responder agora. Tente novamente ou fale com nossa equipe pelo WhatsApp (85) 3467-5705." }]);
+            await showResponse("Não consegui responder agora. Tente novamente ou fale com nossa equipe pelo WhatsApp (85) 3467-5705.");
         } finally {
             if (requestRef.current === controller) {
                 requestRef.current = null;
+                setRevealingResponse(null);
                 setIsTyping(false);
             }
         }
@@ -109,6 +170,7 @@ export default function ChatBot() {
         requestRef.current?.abort();
         requestRef.current = null;
         setMessages([createInitialMessage()]);
+        setRevealingResponse(null);
         setInput("");
         setIsTyping(false);
         inputRef.current?.focus();
@@ -117,7 +179,7 @@ export default function ChatBot() {
     return (
         <div className="fixed right-4 bottom-4 z-50 sm:right-6 sm:bottom-6">
             {isOpen && (
-                <section aria-label="Chat de atendimento Moura Urbanismo" className="mb-4 flex h-[min(620px,calc(100dvh-110px))] w-[calc(100vw-32px)] flex-col overflow-hidden rounded-2xl border border-black/10 bg-white shadow-2xl sm:w-97.5">
+                <section aria-label="MIA — atendimento virtual da Moura Urbanismo" className="mb-4 flex h-[min(620px,calc(100dvh-110px))] w-[calc(100vw-32px)] flex-col overflow-hidden rounded-2xl border border-black/10 bg-white shadow-2xl sm:w-97.5">
 
                     <header className="flex items-center justify-between bg-[#0F0F0F] px-5 py-4 text-white">
                         <div className="flex items-center gap-3">
@@ -131,7 +193,7 @@ export default function ChatBot() {
                                 </h2>
 
                                 <p className="mt-0.5 text-xs text-white/60">
-                                    Atendimento virtual
+                                    {CHATBOT_CONFIG.subtitle}
                                 </p>
                             </div>
                         </div>
@@ -178,17 +240,25 @@ export default function ChatBot() {
                             );
                         })}
 
-                        {isTyping && (
+                        {revealingResponse && (
+                            <div aria-hidden="true" className="flex justify-start">
+                                <div className="max-w-[88%] rounded-2xl rounded-tl-sm border border-black/5 bg-white px-4 py-3 text-[13px] leading-relaxed text-[#252525]">
+                                    <MessageText content={revealingResponse.content} visibleCharacters={revealingResponse.visibleCharacters} />
+                                </div>
+                            </div>
+                        )}
+
+                        {isTyping && !revealingResponse && (
                             <div className="flex items-center gap-2 text-xs text-black/45">
                                 <span className="flex gap-1 rounded-xl bg-white px-4 py-3">
                                     {[0, 1, 2].map((index) => (
                                         <span
                                             key={index}
-                                            className="h-1.5 w-1.5 animate-pulse rounded-full bg-black/40"
+                                            className="h-1.5 w-1.5 animate-pulse rounded-full bg-black/40 motion-reduce:animate-none"
                                             style={{ animationDelay: `${index * 150}ms`, }} />
                                     ))}
                                 </span>
-                                Digitando...
+                                MIA está digitando...
                             </div>
                         )}
 
@@ -248,7 +318,8 @@ export default function ChatBot() {
                 <button
                     type="button"
                     onClick={toggleChat}
-                    aria-label={isOpen ? "Fechar chatbot" : "Abrir atendimento virtual"}
+                    aria-label={isOpen ? "Fechar MIA" : "Conversar com a MIA"}
+                    title={isOpen ? "Fechar MIA" : "Conversar com a MIA"}
                     aria-expanded={isOpen}
                     className="group flex h-14 w-14 items-center justify-center rounded-full bg-[#0F0F0F] text-white shadow-xl transition duration-300 hover:scale-105 hover:bg-[#252525] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
                 >
