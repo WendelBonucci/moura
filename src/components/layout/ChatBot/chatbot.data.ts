@@ -1,3 +1,4 @@
+import { developments } from "@/lib/developments";
 import type { ChatIntent, QuickQuestion } from "./chatbot.types";
 
 export const CHATBOT_CONFIG = {
@@ -31,6 +32,8 @@ export const QUICK_QUESTIONS: QuickQuestion[] = [
     },
 ];
 
+const catalogResponse = `Temos ${developments.length} empreendimentos no catálogo:\n\n${developments.map(({ name, location }) => `- **${name}** — ${location ?? "Localização não informada"}`).join("\n")}\n\nQual deles você gostaria de conhecer melhor?`;
+
 export const CHAT_INTENTS: ChatIntent[] = [
     {
         id: "saudacao",
@@ -58,8 +61,7 @@ export const CHAT_INTENTS: ChatIntent[] = [
             "lote",
             "lotes",
         ],
-        response:
-            "Temos três empreendimentos em destaque no site: Caminhos da Praia, Canoa Residence e Recanto da Serra. Algum deles chama sua atenção?",
+        response: catalogResponse,
         priority: 3,
     },
     {
@@ -74,8 +76,7 @@ export const CHAT_INTENTS: ChatIntent[] = [
             "cidade",
             "regiao",
         ],
-        response:
-            "Caminhos da Praia fica em Majorlândia e Canoa Residence em Canoa Quebrada. Ambos no Ceará. Qual deles você gostaria de conhecer melhor?",
+        response: catalogResponse,
         priority: 4,
     },
     {
