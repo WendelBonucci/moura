@@ -31,13 +31,49 @@ export default function Enterprises() {
                         </Link>
                     ))}
                 </div>
-                <details className="mt-7 border-y border-[#DFE8E0]">
-                    <summary className="cursor-pointer py-5 font-semibold text-[#1E3A2E]">Conheça os {cities.length} municípios do catálogo</summary>
-                    <ul className="grid grid-cols-2 gap-3 pb-6 text-sm text-[#405747] sm:grid-cols-3 lg:grid-cols-5">
-                        {cities.map((city) => <li key={city}>{city}</li>)}
-                    </ul>
-                </details>
             </div>
+            <section aria-labelledby="cities-title" className="mt-16 text-center lg:mt-20">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#2F713A]">Onde estamos presentes</p>
+                <h2 id="cities-title" className="mt-3 px-4 text-3xl font-bold tracking-tight text-[#142B20] sm:text-4xl">
+                    Construindo sonhos <span className="text-[#2F713A]">por todo o Ceará.</span>
+                </h2>
+                <div className="moura-cities mt-8">
+                    <div className="moura-window overflow-hidden">
+                        <div className="moura-track flex w-max">
+                            {[0, 1].map((copy) => (
+                                <ul key={copy} aria-hidden={copy === 1} className="flex shrink-0 items-center">
+                                    {cities.map((city) => (
+                                        <li key={city} className="flex items-center gap-3 whitespace-nowrap px-5 py-3 text-xl font-semibold tracking-tight text-[#1E3A2E] sm:px-8 sm:text-2xl">
+                                            <span className="grid size-12 place-items-center rounded-xl bg-[#E7F3E9] text-[#2F713A]">
+                                                <MapPin size={23} strokeWidth={1.7} aria-hidden="true" />
+                                            </span>
+                                            {city} - CE
+                                        </li>
+                                    ))}
+                                </ul>
+                            ))}
+                        </div>
+                    </div>
+                    <label className="mt-3 inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm font-medium text-[#405747]">
+                        <input type="checkbox" className="size-4 accent-[#286638]" />
+                        Pausar carrossel
+                    </label>
+                </div>
+                <style>{`
+                    @keyframes moura-cidades { to { transform: translateX(-50%); } }
+                    .moura-window { mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent); }
+                    .moura-track { animation: moura-cidades 65s linear infinite; }
+                    .moura-cities:has(input:checked) .moura-track { animation-play-state: paused; }
+                    @media (hover: hover) { .moura-window:hover .moura-track { animation-play-state: paused; } }
+                    @media (prefers-reduced-motion: reduce) {
+                        .moura-window { mask-image: none; }
+                        .moura-track { animation: none; width: 100%; }
+                        .moura-track ul { width: 100%; flex-wrap: wrap; justify-content: center; }
+                        .moura-track ul[aria-hidden="true"], .moura-cities label { display: none; }
+                        .moura-track li { font-size: 1rem; padding: .5rem; }
+                    }
+                `}</style>
+            </section>
         </section>
     );
 }
