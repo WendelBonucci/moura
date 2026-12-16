@@ -6,10 +6,10 @@ import Link from "next/link";
 import { Suspense } from "react";
 import SiteShell from "@/components/layout/SiteShell";
 
+import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 const SITE_NAME = "Moura Urbanismo";
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://mouraonline.com";
 const SITE_TITLE = `${SITE_NAME} | Empreendimentos e Loteamentos`;
 const SITE_DESCRIPTION = "Conheça os empreendimentos e loteamentos da Moura Urbanismo no Ceará. Encontre terrenos planejados para construir, investir e realizar seus projetos.";
 
@@ -27,7 +27,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  metadataBase: new URL(siteUrl),
 
   title: {
     default: SITE_TITLE,

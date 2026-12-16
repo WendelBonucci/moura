@@ -1,7 +1,5 @@
-"use client";
-
 import Link from "next/link";
-import { motion, useReducedMotion } from "motion/react";
+
 import { ArrowRight, ArrowUpRight, MapPin, Quote, Home, type LucideIcon, } from "lucide-react";
 
 type ItemCard = {
@@ -37,24 +35,11 @@ const cards: ItemCard[] = [
 ];
 
 export default function Comments() {
-    const reduceMotion = useReducedMotion();
-
-    const fadeUp = {
-        hidden: { opacity: 0, y: reduceMotion ? 0 : 30 },
-        visible: { opacity: 1, y: 0 },
-    };
-
     return (
-        <section id="depoimentos" className="relative w-full overflow-hidden bg-[#F8FAF8] py-20 sm:py-24 lg:py-32">
+        <section id="depoimentos" className="relative w-full overflow-hidden bg-[#F8FAF8] py-14 sm:py-16 lg:py-20">
             <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
 
-                <motion.div
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, amount: 0.2 }}
-                    variants={fadeUp}
-                    transition={{ duration: 0.6, ease: "easeOut" }}
-                    className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
+                <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
                     <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#2F713A]/15 bg-[#2F713A]/5 px-4 py-2 text-xs font-semibold text-[#2F713A] sm:text-sm">
                         <span className="h-2 w-2 rounded-full bg-[#0BDA51]" />
                         Histórias que nos inspiram
@@ -67,29 +52,19 @@ export default function Comments() {
                         </span>
                     </h2>
 
-                    <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-[#6B726D] sm:text-lg">
+                    <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-[#59635B] sm:text-lg">
                         Conheça algumas experiências de quem escolheu a Moura
                         para dar o próximo passo em seus projetos de vida.
                     </p>
-                </motion.div>
+                </div>
 
                 <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-                    {cards.map((item, index) => {
+                    {cards.map((item) => {
                         const Icon = item.icon;
 
                         return (
-                            <motion.article
+                            <article
                                 key={item.id}
-                                initial="hidden"
-                                whileInView="visible"
-                                viewport={{ once: true, amount: 0.15 }}
-                                variants={fadeUp}
-                                transition={{
-                                    duration: 0.55,
-                                    delay: reduceMotion ? 0 : index * 0.12,
-                                    ease: "easeOut",
-                                }}
-                                whileHover={reduceMotion ? undefined : { y: -6 }}
                                 className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#1E3A2E]/10 bg-white p-7 transition-[border-color,box-shadow] duration-300 hover:border-[#2F713A]/25 hover:shadow-[0_20px_55px_-25px_rgba(15,31,23,0.22)] sm:p-8">
 
                                 <div className="mb-7 flex items-center justify-between">
@@ -97,9 +72,6 @@ export default function Comments() {
                                         <Quote size={23} strokeWidth={1.7} aria-hidden="true" />
                                     </div>
 
-                                    <span className="text-xs font-semibold tracking-widest text-[#A4B6A7]">
-                                        0{item.id}
-                                    </span>
                                 </div>
 
                                 <blockquote className="mb-9 flex-1 text-base leading-8 text-[#4B554D]">
@@ -110,7 +82,7 @@ export default function Comments() {
                                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#E7F3E9] text-sm font-bold text-[#2F713A]">
                                         {item.client
                                             .split(" ")
-                                            .slice(0, 2)
+                                            .filter((name) => name.length > 2).slice(0, 2)
                                             .map((name) => name[0])
                                             .join("")}
                                     </div>
@@ -120,7 +92,7 @@ export default function Comments() {
                                             {item.client}
                                         </h3>
 
-                                        <p className="mt-1 flex items-center gap-1.5 text-xs text-[#7A847C]">
+                                        <p className="mt-1 flex items-center gap-1.5 text-xs text-[#56635B]">
                                             <Icon size={13} aria-hidden="true" />
                                             {item.local}
                                         </p>
@@ -128,18 +100,12 @@ export default function Comments() {
                                 </div>
 
                                 <div className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-[#2F713A] transition-transform duration-500 group-hover:scale-x-100" />
-                            </motion.article>
+                            </article>
                         );
                     })}
                 </div>
 
-                <motion.div
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, amount: 0.2 }}
-                    variants={fadeUp}
-                    transition={{ duration: 0.7, ease: "easeOut" }}
-                    className="relative mt-14 overflow-hidden rounded-[28px] bg-[#1E3A2E] px-6 py-12 text-white sm:mt-16 sm:px-10 sm:py-14 lg:px-14 lg:py-16">
+                <div className="relative mt-14 overflow-hidden rounded-[28px] bg-[#1E3A2E] px-6 py-12 text-white sm:mt-16 sm:px-10 sm:py-14 lg:px-14 lg:py-16">
 
                     <div className="pointer-events-none absolute -top-32 -right-24 h-80 w-80 rounded-full border border-white/10" />
                     <div className="pointer-events-none absolute -top-20 -right-10 h-60 w-60 rounded-full border border-white/10" />
@@ -170,7 +136,7 @@ export default function Comments() {
                         <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto">
                             <Link
                                 href="/development"
-                                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-[#0BDA51] px-7 py-3.5 text-sm font-bold whitespace-nowrap text-[#0F1F17] transition-all duration-300 hover:bg-neongreen hover:shadow-lg hover:shadow-[#0BDA51]/15">
+                                className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-[#0BDA51] px-4 py-3.5 sm:px-7 text-sm font-bold text-center text-[#0F1F17] transition-all duration-300 hover:bg-neongreen hover:shadow-lg hover:shadow-[#0BDA51]/15">
                                 Quero conquistar meu lote
                                 <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-1" />
                             </Link>
@@ -183,7 +149,7 @@ export default function Comments() {
                             </Link>
                         </div>
                     </div>
-                </motion.div>
+                </div>
             </div>
         </section>
     );

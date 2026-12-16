@@ -151,12 +151,13 @@ export default function CardsDevelopment() {
                     {filteredDevelopments.map((development, index) => (
                         <motion.article
                             key={development.id}
+                            id={`projeto-${development.id}`}
                             initial={{ opacity: 0, y: reduceMotion ? 0 : 30, }}
                             whileInView={{ opacity: 1, y: 0, }}
                             viewport={{ once: true, amount: 0.12 }}
                             transition={{ duration: reduceMotion ? 0 : 0.6, delay: reduceMotion ? 0 : (index % 3) * 0.1, ease: "easeOut", }}
                             whileHover={reduceMotion ? undefined : { y: -6 }}
-                            className="group flex h-full flex-col overflow-hidden rounded-3xl border border-[#DFE8E0] bg-white shadow-[0_8px_35px_rgba(15,31,23,0.035)] transition-colors duration-300 hover:border-[#B8D7BE]">
+                            className="group target:ring-2 target:ring-[#286638] flex h-full flex-col overflow-hidden rounded-3xl border border-[#DFE8E0] bg-white shadow-[0_8px_35px_rgba(15,31,23,0.035)] transition-colors duration-300 hover:border-[#B8D7BE]">
 
                             <div className="relative h-60 overflow-hidden sm:h-65">
                                 <Image

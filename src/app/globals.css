@@ -1,8 +1,6 @@
 @import "tailwindcss";
 * {
   box-sizing: border-box;
-  scrollbar-width: none;
-  user-select: none;
 }
 
 :root {
@@ -45,6 +43,7 @@
   }
 
   html {
+    scroll-padding-top: 6rem;
     scroll-behavior: smooth;
   }
 
@@ -64,7 +63,8 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-primary);
+    outline: 3px solid #257445;
+    box-shadow: 0 0 0 3px white;
     outline-offset: 3px;
   }
 }
@@ -75,18 +75,14 @@
   }
 }
 
-@keyframes enterprises-scroll {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(-50%);
+@media (prefers-reduced-motion: reduce) {
+  .home-content *, .home-content *::before, .home-content *::after {
+    transition: none !important;
+    transform: none !important;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .animate-\[enterprises-scroll_35s_linear_infinite\] {
-    animation: none;
-  }
+.home-content {
+  font-family: var(--font-geist-sans, Arial), sans-serif;
+  overflow-wrap: anywhere;
 }

@@ -1,96 +1,43 @@
-"use client";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, MapPin } from "lucide-react";
+import { developments } from "@/lib/developments";
 
-import { motion, useReducedMotion } from "motion/react";
-import { MapPin, ArrowUpRight } from "lucide-react";
-
-type ItemEnterprise = {
-    id: number;
-    title: string;
-};
-
-const cards: ItemEnterprise[] = [
-    { id: 1, title: "Cascavel - CE" },
-    { id: 2, title: "Aracati - CE" },
-    { id: 3, title: "Aquiraz - CE" },
-    { id: 4, title: "Pacatuba - CE" },
-    { id: 5, title: "Pacajus - CE" },
-    { id: 6, title: "Horizonte - CE" },
-    { id: 7, title: "Nova Russas - CE" },
-];
+const cities = [...new Set(developments.map((item) => item.municipality))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+const featured = developments.filter((item) => !item.imagePlaceholder).slice(0, 2);
 
 export default function Enterprises() {
-    const reduceMotion = useReducedMotion();
-
     return (
-        <section aria-labelledby="enterprises-title" className="relative w-full overflow-hidden bg-white py-16 sm:py-20 lg:py-24">
-
-            <div className="mx-auto mb-12 max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-                <motion.div
-                    initial={{ opacity: 0, y: reduceMotion ? 0 : 25 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.3 }}
-                    transition={{ duration: 0.6, ease: "easeOut" }}>
-                    <span className="mb-4 inline-block text-xs font-semibold tracking-[0.2em] text-[#2F713A] uppercase">
-                        Onde estamos presentes
-                    </span>
-
-                    <h2
-                        id="enterprises-title"
-                        className="text-3xl font-bold tracking-tight text-[#0F0F0F] sm:text-4xl lg:text-5xl">
-                        Construindo sonhos{" "}
-                        <span className="text-[#2F713A]">
-                            por todo o Ceará.
-                        </span>
-                    </h2>
-
-                    <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-[#6B726D] sm:text-lg">
-                        Nossa presença em diferentes municípios representa
-                        o compromisso com o desenvolvimento e a realização
-                        de novos sonhos.
-                    </p>
-                </motion.div>
-            </div>
-
-            <div className="group relative w-full overflow-hidden">
-
-                <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-linear-to-r from-white to-transparent sm:w-28 lg:w-40" />
-                <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-linear-to-l from-white to-transparent sm:w-28 lg:w-40" />
-
-                <div className={`flex w-max items-center ${reduceMotion
-                    ? "flex-wrap"
-                    : "animate-[enterprises-scroll_35s_linear_infinite] group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused]"
-                    }`}>
-                    {[0, 1].map((copy) => (
-                        <div
-                            key={copy}
-                            aria-hidden={copy === 1}
-                            className="flex shrink-0 items-center">
-                            {cards.map((item) => (
-                                <div
-                                    key={`${copy}-${item.id}`}
-                                    className="flex shrink-0 items-center gap-3 px-5 py-3 sm:px-8">
-                                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E7F3E9] text-[#2F713A] transition-colors duration-300 hover:bg-[#1E3A2E] hover:text-white">
-                                        <MapPin size={23} strokeWidth={1.7} aria-hidden="true" />
-                                    </div>
-
-                                    <span className="whitespace-nowrap text-xl font-semibold tracking-tight text-[#1E3A2E] sm:text-2xl">
-                                        {item.title}
-                                    </span>
-
-                                    <ArrowUpRight
-                                        size={18}
-                                        strokeWidth={1.5}
-                                        aria-hidden="true"
-                                        className="ml-1 text-[#A3B3A6]"
-                                    />
-                                </div>
-                            ))}
-                        </div>
+        <section aria-labelledby="enterprises-title" className="bg-white py-14 lg:py-20">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div className="mb-8 flex flex-wrap items-end justify-between gap-5">
+                    <h2 id="enterprises-title" className="text-3xl font-bold tracking-tight text-[#142B20] sm:text-4xl lg:text-5xl">Empreendimentos em destaque</h2>
+                    <Link href="/development#empreendimentos" className="inline-flex min-h-11 items-center gap-2 font-semibold text-[#286638] hover:underline">
+                        Ver todos os {developments.length} empreendimentos <ArrowRight size={18} aria-hidden="true" />
+                    </Link>
+                </div>
+                <div className="grid gap-6 md:grid-cols-2">
+                    {featured.map((item) => (
+                        <Link key={item.id} href={`/development#projeto-${item.id}`} className="group overflow-hidden rounded-3xl border border-[#D9E5DB] transition-shadow hover:shadow-lg">
+                            <div className="relative aspect-[2/1] overflow-hidden bg-[#E7F3E9]">
+                                <Image src={item.image} alt="" fill sizes="(max-width: 767px) 100vw, (max-width: 1280px) 50vw, 600px" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                            </div>
+                            <div className="p-5 sm:p-7">
+                                <p className="flex items-center gap-2 text-sm text-[#405747]"><MapPin size={16} aria-hidden="true" />{item.location ?? item.municipality}</p>
+                                <h3 className="mt-2 text-2xl font-bold tracking-tight text-[#142B20]">{item.name}</h3>
+                                <p className="mt-2 text-sm leading-6 text-[#45584B]">{item.category}{item.minArea !== null && ` · Lotes a partir de ${item.minArea} m²`}</p>
+                                <span className="mt-5 inline-flex items-center gap-2 font-semibold text-[#286638] group-hover:underline">Ver no catálogo <ArrowRight size={17} aria-hidden="true" /></span>
+                            </div>
+                        </Link>
                     ))}
                 </div>
+                <details className="mt-7 border-y border-[#DFE8E0]">
+                    <summary className="cursor-pointer py-5 font-semibold text-[#1E3A2E]">Conheça os {cities.length} municípios do catálogo</summary>
+                    <ul className="grid grid-cols-2 gap-3 pb-6 text-sm text-[#405747] sm:grid-cols-3 lg:grid-cols-5">
+                        {cities.map((city) => <li key={city}>{city}</li>)}
+                    </ul>
+                </details>
             </div>
-
-            <div className="mx-auto mt-12 h-px w-24 bg-[#2F713A]/20" />
         </section>
     );
 }
