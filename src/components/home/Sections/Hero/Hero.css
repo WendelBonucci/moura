@@ -1,0 +1,43 @@
+.moura-home-hero { background: linear-gradient(115deg, #fafcf9 30%, #edf5ee); padding: 9rem 0 4.5rem; }
+.moura-home-grid { display: grid; grid-template-columns: 1fr 1.07fr; align-items: center; gap: clamp(32px, 4vw, 64px); max-width: 1440px; margin: auto; padding: 0 3.5%; }
+.moura-home-intro { min-width: 0; }
+.moura-home-intro h1 { color: #112e23; font-size: clamp(42px, 4.4vw, 66px); line-height: 1.06; letter-spacing: -.052em; font-weight: 700; text-wrap: balance; }
+.moura-home-intro h1 span { color: #287646; }
+.moura-home-intro p { max-width: 52ch; margin-top: 24px; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.65; color: #495e52; text-wrap: pretty; }
+.moura-home-links { display: flex; gap: 12px; flex-wrap: wrap; margin: 30px 0 36px; }
+.moura-home-links a { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 18px; min-height: 50px; border-radius: 12px; background: #173f2f; color: white; font-size: 14px; font-weight: 600; transition: background-color .2s; }
+.moura-home-links a:hover { background: #26653e; }
+.moura-home-links a + a { color: #173f2f; background: white; border: 1px solid #c9dbcf; }
+.moura-home-links a + a:hover { background: #e2f2e7; }
+.moura-home-numbers { display: flex; justify-content: space-between; max-width: 515px; padding-top: 22px; border-top: 1px solid #d2e0d6; }
+.moura-home-numbers div { display: flex; flex-direction: column-reverse; gap: 5px; }
+.moura-home-numbers dd { color: #205d3a; font-size: 32px; letter-spacing: -.04em; font-weight: 650; line-height: 1.1; }
+.moura-home-numbers dt { color: #485d51; font-size: 13px; }
+.moura-home-view { position: relative; align-self: stretch; min-height: 450px; overflow: hidden; border-radius: 28px; background: #dae8df; box-shadow: 0 22px 52px -32px #173f2f70; }
+.moura-home-view img { object-fit: cover; object-position: 51% center; }
+.moura-home-view figcaption { position: absolute; bottom: 16px; left: 18px; color: white; font-size: 11px; background: #09271dbf; padding: 4px 9px; border-radius: 6px; }
+@media (prefers-reduced-motion: no-preference) {
+    .moura-home-intro { animation: moura-intro .52s ease-out; }
+    .moura-home-view img { animation: moura-view 1.3s ease-out; transition: transform .8s ease; }
+    @media (hover: hover) { .moura-home-view:hover img { transform: scale(1.035); } }
+}
+@keyframes moura-intro { from { transform: translateY(12px); opacity: .45; } }
+@keyframes moura-view { from { transform: scale(1.045); } }
+@media (max-width: 1130px) {
+    .moura-home-links a { padding-inline: 12px; font-size: 13px; gap: 6px; }
+    .moura-home-numbers dt { font-size: 12px; }
+}
+@media (max-width: 900px) {
+    .moura-home-hero { padding: 100px 0 40px; }
+    .moura-home-grid { grid-template-columns: minmax(0,1fr); gap: 26px; padding: 0 5%; max-width: 740px; }
+    .moura-home-view { grid-row: 1; min-height: 0; aspect-ratio: 1.7; width: 100%; border-radius: 20px; }
+    .moura-home-intro h1 { font-size: clamp(32px, 9.4vw, 52px); }
+    .moura-home-intro p { margin-top: 16px; }
+    .moura-home-links { margin: 22px 0 26px; }
+    .moura-home-numbers dd { font-size: 27px; }
+    .moura-home-numbers dt { font-size: clamp(10px, 2.9vw, 13px); }
+}
+@media (max-width: 480px) {
+    .moura-home-links { display: grid; gap: 8px; }
+    .moura-home-links a { font-size: 14px; }
+}
