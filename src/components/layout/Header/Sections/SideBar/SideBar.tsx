@@ -163,9 +163,9 @@ export default function SideBar() {
                                         duration: reduceMotion ? 0 : 0.35,
                                         ease: [0.22, 1, 0.36, 1],
                                     }}
-                                    className="absolute inset-y-0 right-0 flex h-full w-[min(88vw,390px)] flex-col overflow-y-auto bg-[#F8FAF8] shadow-2xl">
+                                    className="absolute inset-y-0 right-0 flex h-dvh w-[min(94vw,390px)] flex-col overflow-y-auto overscroll-contain bg-[#F8FAF8] shadow-2xl">
 
-                                    <div className="flex items-center justify-between gap-4 border-b border-[#1E3A2E]/10 px-5 py-6 sm:px-7">
+                                    <div className="flex items-center justify-between gap-3 border-b border-[#1E3A2E]/10 px-4 py-4 sm:px-7 sm:py-6">
                                         <Link
                                             href="/"
                                             onClick={closeMenu}
@@ -183,12 +183,12 @@ export default function SideBar() {
                                             type="button"
                                             onClick={closeMenu}
                                             aria-label="Fechar menu"
-                                            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl bg-[#E7F3E9] text-[#1E3A2E] transition-colors hover:bg-[#D4E9D8]">
+                                            className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl bg-[#E7F3E9] text-[#1E3A2E] transition-colors hover:bg-[#D4E9D8]">
                                             <X size={21} />
                                         </button>
                                     </div>
 
-                                    <nav aria-label="Navegação mobile" className="flex-1 px-5 py-8 sm:px-7">
+                                    <nav aria-label="Navegação mobile" className="flex-1 px-4 py-5 sm:px-7 sm:py-8">
                                         <span className="mb-5 block text-xs font-semibold tracking-[0.18em] text-[#829287] uppercase">
                                             Navegação
                                         </span>
@@ -213,13 +213,13 @@ export default function SideBar() {
                                                             href={item.href}
                                                             onClick={closeMenu}
                                                             aria-current={isActive ? "page" : undefined}
-                                                            className={`group flex min-h-12 items-center gap-4 rounded-xl px-4 py-3 text-sm font-semibold transition-all duration-300 ${isActive
+                                                            className={`group flex min-h-12 items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold transition-all duration-300 ${isActive
                                                                 ? "bg-[#E2F2E5] text-[#2F713A]"
                                                                 : "text-[#4B554D] hover:bg-[#EAF2EB] hover:text-[#1E3A2E]"
                                                                 }`}>
                                                             <Icon size={20} strokeWidth={1.7} aria-hidden="true" />
 
-                                                            <span className="flex-1">{item.texto}</span>
+                                                            <span className="min-w-0 flex-1 wrap-break-word">{item.texto}</span>
 
                                                             <ArrowRight
                                                                 size={17}
@@ -235,7 +235,7 @@ export default function SideBar() {
                                         </ul>
                                     </nav>
 
-                                    <div className="border-t border-[#1E3A2E]/10 bg-white px-5 py-6 sm:px-7">
+                                    <div className="shrink-0 border-t border-[#1E3A2E]/10 bg-white px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-7 sm:py-6">
                                         <div className="flex flex-col gap-3">
 
                                             <button

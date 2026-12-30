@@ -49,6 +49,7 @@
 
   body {
     min-height: 100vh;
+    min-width: 0;
     margin: 0;
     background: var(--color-background);
     color: var(--color-foreground);
@@ -79,6 +80,32 @@
   .home-content *, .home-content *::before, .home-content *::after {
     transition: none !important;
     transform: none !important;
+  }
+}
+
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), textarea, select {
+    font-size: 16px;
+  }
+}
+
+.mia-container {
+  right: max(12px, env(safe-area-inset-right));
+  bottom: calc(max(12px, env(safe-area-inset-bottom)) + var(--mia-keyboard-offset, 0px));
+}
+
+.mia-panel {
+  width: min(390px, calc(100vw - max(24px, env(safe-area-inset-left) + env(safe-area-inset-right) + 24px)));
+  height: min(620px, max(160px, calc(var(--mia-viewport-height, 100dvh) - 96px)));
+}
+
+@media (min-width: 640px) {
+  .mia-container {
+    right: max(24px, env(safe-area-inset-right));
+    bottom: calc(max(24px, env(safe-area-inset-bottom)) + var(--mia-keyboard-offset, 0px));
+  }
+  .mia-panel {
+    height: min(620px, max(160px, calc(var(--mia-viewport-height, 100dvh) - 112px)));
   }
 }
 

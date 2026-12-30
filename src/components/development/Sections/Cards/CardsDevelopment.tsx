@@ -4,22 +4,25 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowRight, Building2, CheckCircle2, MapPin, Search, X, } from "lucide-react";
+import { ArrowRight, Building2, CheckCircle2, ChevronLeft, ChevronRight, MapPin, Search, X, } from "lucide-react";
 
 import { developments, developmentRegions, filterDevelopments, formatDevelopmentPrice, developmentCommercialNotice, type Development, type DevelopmentRegion } from "@/lib/developments";
 
 function DevelopmentGallery({ photos, name }: { photos: NonNullable<Development["gallery"]>; name: string }) {
     const [active, setActive] = useState(0);
+    const touchStart = useRef<{ x: number; y: number } | null>(null);
+    const step = (direction: number) => setActive((index) => (index + direction + photos.length) % photos.length);
     const photo = photos[active];
     if (!photo) return null;
 
     return (
         <figure className="mt-5">
-            <div className="relative aspect-4/3 overflow-hidden rounded-2xl bg-[#EAF6ED]">
+            <div className="relative aspect-4/3 touch-pan-y overflow-hidden rounded-2xl bg-[#EAF6ED]" onTouchStart={(event) => { const touch = event.touches[0]; touchStart.current = touch ? { x: touch.clientX, y: touch.clientY } : null; }} onTouchCancel={() => { touchStart.current = null; }} onTouchEnd={(event) => { const start = touchStart.current; touchStart.current = null; const touch = event.changedTouches[0]; if (!start || !touch) return; const dx = touch.clientX - start.x; const dy = touch.clientY - start.y; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1); }}>
                 <Image src={photo.src} alt={`${photo.label} do ${name}`} fill sizes="(max-width: 600px) 90vw, 508px" className="object-contain" />
+                {photos.length > 1 && <><button type="button" aria-label="Imagem anterior" onClick={() => step(-1)} className="absolute top-1/2 left-2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-[#0F1F17]/80 text-white"><ChevronLeft size={22} aria-hidden="true" /></button><button type="button" aria-label="Próxima imagem" onClick={() => step(1)} className="absolute top-1/2 right-2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-[#0F1F17]/80 text-white"><ChevronRight size={22} aria-hidden="true" /></button></>}
             </div>
-            <figcaption aria-live="polite" className="my-3 text-sm text-[#405747]">{photo.label} · Imagem ilustrativa</figcaption>
-            <div className="grid grid-cols-4 gap-2">
+            <figcaption aria-live="polite" className="my-3 text-sm text-[#405747]">{photo.label} · Imagem ilustrativa · {active + 1}/{photos.length}</figcaption>
+            <div className="grid grid-cols-2 gap-2 min-[380px]:grid-cols-4">
                 {photos.map(({ src, label }, index) => (
                     <button key={src} type="button" aria-label={`Mostrar imagem de ${label}`} aria-pressed={index === active} onClick={() => setActive(index)} className="relative aspect-4/3 min-h-11 cursor-pointer overflow-hidden rounded-lg aria-pressed:ring-2 aria-pressed:ring-[#286638] aria-pressed:ring-offset-2">
                         <Image src={src} alt="" fill sizes="120px" className="object-cover" />
@@ -169,7 +172,7 @@ export default function CardsDevelopment() {
                         <button type="button" onClick={clearFilters} className="mt-5 cursor-pointer rounded-xl bg-[#1E3A2E] px-5 py-3 text-sm font-semibold text-white hover:bg-[#2E7D45] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#348B4C]">Ver todos os empreendimentos</button>
                     </div>
                 ) : (
-                <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+                <div className="grid min-w-0 grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
                     {filteredDevelopments.map((development, index) => (
                         <motion.article
                             key={development.id}
@@ -179,7 +182,7 @@ export default function CardsDevelopment() {
                             viewport={{ once: true, amount: 0.12 }}
                             transition={{ duration: reduceMotion ? 0 : 0.6, delay: reduceMotion ? 0 : (index % 3) * 0.1, ease: "easeOut", }}
                             whileHover={reduceMotion ? undefined : { y: -6 }}
-                            className="group target:ring-2 target:ring-[#286638] flex h-full flex-col overflow-hidden rounded-3xl border border-[#DFE8E0] bg-white shadow-[0_8px_35px_rgba(15,31,23,0.035)] transition-colors duration-300 hover:border-[#B8D7BE]">
+                            className="group target:ring-2 target:ring-[#286638] flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border border-[#DFE8E0] bg-white shadow-[0_8px_35px_rgba(15,31,23,0.035)] transition-colors duration-300 hover:border-[#B8D7BE]">
 
                             <div className="relative h-60 overflow-hidden sm:h-65">
                                 <Image
@@ -203,16 +206,16 @@ export default function CardsDevelopment() {
                                 )}
                             </div>
 
-                            <div className="flex flex-1 flex-col p-6 sm:p-7">
+                            <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-7">
                                 <div className="flex items-start justify-between gap-3">
-                                    <h3 className="text-2xl font-bold tracking-tight text-[#0F1F17]">
+                                    <h3 className="min-w-0 wrap-break-word text-xl font-bold tracking-tight text-[#0F1F17] sm:text-2xl">
                                         {development.name}
                                     </h3>
 
                                     <ArrowRight size={21} aria-hidden="true" className="mt-1 shrink-0 -rotate-45 text-[#348B4C] transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
                                 </div>
 
-                                <p className="mt-4 min-h-21 text-sm leading-7 text-[#647168]">
+                                <p className="mt-4 text-sm md:min-h-21 leading-7 text-[#647168]">
                                     {development.description}
                                 </p>
 
@@ -266,7 +269,7 @@ export default function CardsDevelopment() {
 
             <AnimatePresence>
                 {selectedDevelopment && (
-                    <div className="fixed inset-0 z-100 flex items-center justify-center px-4 py-6">
+                    <div className="fixed inset-0 z-100 flex items-center justify-center px-3 py-3 sm:px-4 sm:py-6">
                         <motion.button
                             type="button"
                             aria-label="Fechar aviso"
@@ -288,14 +291,14 @@ export default function CardsDevelopment() {
                             animate={{ opacity: 1, y: 0, scale: 1, }}
                             exit={{ opacity: 0, y: reduceMotion ? 0 : 12, scale: reduceMotion ? 1 : 0.97, }}
                             transition={{ duration: reduceMotion ? 0 : 0.3, ease: "easeOut", }}
-                            className="relative z-10 w-full max-w-145 max-h-[calc(100dvh-48px)] overflow-y-auto rounded-3xl bg-white p-7 shadow-2xl sm:p-9">
+                            className="relative z-10 w-full max-w-145 max-h-[calc(100dvh-24px)] overflow-y-auto overscroll-contain rounded-2xl bg-white p-4 shadow-2xl sm:max-h-[calc(100dvh-48px)] sm:rounded-3xl sm:p-9">
 
                             <button
                                 ref={closeButtonRef}
                                 type="button"
                                 onClick={closeModal}
                                 aria-label="Fechar janela"
-                                className="absolute right-4 top-4 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-[#F1F5F1] text-[#53675A] transition-colors hover:bg-[#E4EEE6]">
+                                className="sticky top-0 z-20 ml-auto mb-2 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-[#F1F5F1] text-[#53675A] transition-colors hover:bg-[#E4EEE6]">
                                 <X size={19} aria-hidden="true" />
                             </button>
 
@@ -304,7 +307,7 @@ export default function CardsDevelopment() {
                             <p className="mt-2 flex items-center gap-2 text-sm text-[#53675A]"><MapPin size={17} aria-hidden="true" /> {selectedDevelopment.location}</p>
                             <p id="development-modal-description" className="mt-4 text-sm leading-7 text-[#647168]">{selectedDevelopment.description}</p>
                             {selectedDevelopment.gallery && <DevelopmentGallery key={selectedDevelopment.id} photos={selectedDevelopment.gallery} name={selectedDevelopment.name} />}
-                            <div className="mt-5 grid grid-cols-2 gap-3 rounded-2xl bg-[#F6F9F6] p-4 text-sm text-[#53675A]">
+                            <div className="mt-5 grid grid-cols-1 gap-3 rounded-2xl bg-[#F6F9F6] p-4 min-[380px]:grid-cols-2 text-sm text-[#53675A]">
                                 <div><p>Parcela anunciada</p><p className="mt-1 font-bold text-[#1E3A2E]">{selectedDevelopment.monthlyCents !== null ? "A partir de " + formatDevelopmentPrice(selectedDevelopment.monthlyCents) + "/mês" : "Sob consulta"}</p></div>
                                 <div><p>Financiamento</p><p className="mt-1 font-bold text-[#1E3A2E]">Até {selectedDevelopment.maxInstallments}x</p></div>
                                 <div><p>Metragem</p><p className="mt-1 font-bold text-[#1E3A2E]">{selectedDevelopment.minArea !== null ? "A partir de " + selectedDevelopment.minArea + " m²" : "Sob consulta"}</p></div>

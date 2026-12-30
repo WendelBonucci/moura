@@ -88,6 +88,9 @@ export default function ChatBot() {
     const [revealingResponse, setRevealingResponse] = useState<RevealingResponse | null>(null);
     const reduceMotion = useReducedMotion();
 
+    const containerRef = useRef<HTMLDivElement>(null);
+    const toggleRef = useRef<HTMLButtonElement>(null);
+    const closeRef = useRef<HTMLButtonElement>(null);
     const scrollRef = useRef<HTMLDivElement>(null);
     const inputRef = useRef<HTMLInputElement>(null);
     const requestRef = useRef<AbortController | null>(null);
@@ -101,7 +104,41 @@ export default function ChatBot() {
         else container.scrollTo({ top: container.scrollHeight, behavior: "smooth" });
     }, [messages, isTyping, isOpen, revealingResponse, reduceMotion]);
 
-    useEffect(() => { if (isOpen) { inputRef.current?.focus(); } }, [isOpen]);
+    useEffect(() => {
+        if (!isOpen) return;
+        const element = containerRef.current;
+        const viewport = window.visualViewport;
+        const desktop = window.matchMedia("(pointer: fine) and (min-width: 640px)").matches;
+        if (desktop) inputRef.current?.focus({ preventScroll: true });
+        else closeRef.current?.focus({ preventScroll: true });
+
+        const updateViewport = () => {
+            if (!element) return;
+            const height = viewport?.height ?? window.innerHeight;
+            const offset = Math.max(0, window.innerHeight - height - (viewport?.offsetTop ?? 0));
+            element.style.setProperty("--mia-viewport-height", `${height}px`);
+            element.style.setProperty("--mia-keyboard-offset", `${offset}px`);
+        };
+        const handleKey = (event: KeyboardEvent) => {
+            if (event.key === "Escape") {
+                setIsOpen(false);
+                toggleRef.current?.focus({ preventScroll: true });
+            }
+        };
+        updateViewport();
+        viewport?.addEventListener("resize", updateViewport);
+        viewport?.addEventListener("scroll", updateViewport);
+        window.addEventListener("resize", updateViewport);
+        element?.addEventListener("keydown", handleKey);
+        return () => {
+            viewport?.removeEventListener("resize", updateViewport);
+            viewport?.removeEventListener("scroll", updateViewport);
+            window.removeEventListener("resize", updateViewport);
+            element?.removeEventListener("keydown", handleKey);
+            element?.style.removeProperty("--mia-viewport-height");
+            element?.style.removeProperty("--mia-keyboard-offset");
+        };
+    }, [isOpen]);
 
     useEffect(() => {
         return () => {
@@ -177,17 +214,22 @@ export default function ChatBot() {
         setRevealingResponse(null);
         setInput("");
         setIsTyping(false);
-        inputRef.current?.focus();
+        if (window.matchMedia("(pointer: fine)").matches) inputRef.current?.focus({ preventScroll: true });
+    }
+
+    function closeChat() {
+        setIsOpen(false);
+        toggleRef.current?.focus({ preventScroll: true });
     }
 
     return (
-        <div className="fixed right-4 bottom-4 z-50 sm:right-6 sm:bottom-6">
+        <div ref={containerRef} className="mia-container fixed z-50">
             {isOpen && (
-                <section aria-label="MIA — atendimento virtual da Moura Urbanismo" className="mb-4 flex h-[min(620px,calc(100dvh-110px))] w-[calc(100vw-32px)] flex-col overflow-hidden rounded-2xl border border-black/10 bg-white shadow-2xl sm:w-97.5">
+                <section aria-label="MIA — atendimento virtual da Moura Urbanismo" id="mia-panel" className="mia-panel mb-3 flex min-h-0 flex-col overflow-hidden rounded-2xl border border-black/10 bg-white shadow-2xl">
 
-                    <header className="flex items-center justify-between bg-[#0F0F0F] px-5 py-4 text-white">
-                        <div className="flex items-center gap-3">
-                            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10">
+                    <header className="flex shrink-0 items-center justify-between gap-1 bg-[#0F0F0F] px-3 py-2 text-white sm:px-5 sm:py-4">
+                        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+                            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10">
                                 <Bot size={21} strokeWidth={1.7} />
                             </div>
 
@@ -208,15 +250,15 @@ export default function ChatBot() {
                                 onClick={resetChat}
                                 aria-label="Reiniciar conversa"
                                 title="Reiniciar conversa"
-                                className="rounded-lg p-2 text-white/70 transition hover:bg-white/10 hover:text-white">
+                                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-white/70 transition hover:bg-white/10 hover:text-white">
                                 <RotateCcw size={17} />
                             </button>
 
                             <button
                                 type="button"
-                                onClick={() => setIsOpen(false)}
+                                ref={closeRef} onClick={closeChat}
                                 aria-label="Fechar atendimento"
-                                className="rounded-lg p-2 text-white/70 transition hover:bg-white/10 hover:text-white">
+                                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-white/70 transition hover:bg-white/10 hover:text-white">
                                 <X size={19} />
                             </button>
                         </div>
@@ -227,14 +269,14 @@ export default function ChatBot() {
                         role="log"
                         aria-label="Mensagens da conversa"
                         aria-live="polite"
-                        className="flex-1 space-y-5 overflow-y-auto bg-[#F7F7F5] px-4 py-5">
+                        className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain bg-[#F7F7F5] px-4 py-5">
                         {messages.map((message) => {
                             const isAssistant = message.role === "assistant";
 
                             return (
                                 <div key={message.id} className={`flex ${isAssistant ? "justify-start" : "justify-end"}`}>
                                     <div
-                                        className={`max-w-[88%] rounded-2xl px-4 py-3 text-[13px] leading-relaxed ${isAssistant
+                                        className={`min-w-0 max-w-[90%] wrap-anywhere rounded-2xl px-4 py-3 text-[13px] leading-relaxed ${isAssistant
                                             ? "rounded-tl-sm border border-black/5 bg-white text-[#252525]"
                                             : "rounded-tr-sm bg-[#0F0F0F] text-white"
                                             }`}>
@@ -246,7 +288,7 @@ export default function ChatBot() {
 
                         {revealingResponse && (
                             <div aria-hidden="true" className="flex justify-start">
-                                <div className="max-w-[88%] rounded-2xl rounded-tl-sm border border-black/5 bg-white px-4 py-3 text-[13px] leading-relaxed text-[#252525]">
+                                <div className="min-w-0 max-w-[90%] wrap-anywhere rounded-2xl rounded-tl-sm border border-black/5 bg-white px-4 py-3 text-[13px] leading-relaxed text-[#252525]">
                                     <MessageText content={revealingResponse.content} visibleCharacters={revealingResponse.visibleCharacters} />
                                 </div>
                             </div>
@@ -278,7 +320,7 @@ export default function ChatBot() {
                                             key={item.id}
                                             type="button"
                                             disabled={isTyping} onClick={() => void sendMessage(item.question)}
-                                            className="rounded-full border border-black/10 bg-white px-3 py-2 text-xs text-black/75 transition hover:border-black/30 hover:text-black"
+                                            className="min-h-11 rounded-full border border-black/10 bg-white px-3 py-2 text-xs text-black/75 transition hover:border-black/30 hover:text-black"
                                         >
                                             {item.label}
                                         </button>
@@ -288,7 +330,7 @@ export default function ChatBot() {
                         )}
                     </div>
 
-                    <form onSubmit={handleSubmit} className="border-t border-black/5 bg-white p-3">
+                    <form onSubmit={handleSubmit} className="shrink-0 border-t border-black/5 bg-white p-2 sm:p-3">
                         <div className="flex items-center gap-2 rounded-xl border border-black/10 bg-[#FAFAFA] p-1.5 focus-within:border-black/30">
                             <input
                                 ref={inputRef}
@@ -297,7 +339,7 @@ export default function ChatBot() {
                                 maxLength={500}
                                 placeholder="Escreva sua mensagem..."
                                 aria-label="Escreva sua mensagem"
-                                className="min-w-0 flex-1 bg-transparent px-3 py-2 text-sm text-black outline-none placeholder:text-black/35" />
+                                className="min-w-0 flex-1 bg-transparent px-3 py-2 text-base text-black outline-none sm:text-sm placeholder:text-black/35" />
 
                             <button
                                 type="submit"
@@ -321,7 +363,8 @@ export default function ChatBot() {
             <div className="flex justify-end">
                 <button
                     type="button"
-                    onClick={toggleChat}
+                    ref={toggleRef} onClick={toggleChat}
+                    aria-controls={isOpen ? "mia-panel" : undefined}
                     aria-label={isOpen ? "Fechar MIA" : "Conversar com a MIA"}
                     title={isOpen ? "Fechar MIA" : "Conversar com a MIA"}
                     aria-expanded={isOpen}

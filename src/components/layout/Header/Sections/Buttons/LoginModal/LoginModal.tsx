@@ -74,7 +74,7 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
     if (!isOpen) return null;
 
     return createPortal(
-        <div className="fixed inset-0 z-100 flex items-center justify-center overflow-y-auto px-4 py-6">
+        <div className="fixed inset-0 z-100 flex items-center justify-center overflow-y-auto overscroll-contain px-3 py-3 sm:px-4 sm:py-6">
 
             <button
                 type="button"
@@ -89,14 +89,14 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
                 aria-modal="true"
                 aria-labelledby="login-title"
                 aria-describedby="login-description"
-                className="relative z-10 my-auto w-full max-w-[420px] rounded-2xl bg-white p-6 shadow-2xl sm:p-9">
+                className="relative z-10 my-auto w-full max-w-[420px] max-h-[calc(100dvh-24px)] overflow-y-auto overscroll-contain rounded-2xl bg-white p-5 shadow-2xl sm:max-h-[calc(100dvh-48px)] sm:p-9">
 
                 <button
                     ref={closeRef}
                     type="button"
                     onClick={onClose}
                     aria-label="Fechar janela"
-                    className="absolute right-4 top-4 cursor-pointer rounded-lg p-2 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900">
+                    className="absolute right-3 top-3 flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900">
                     <X size={20} />
                 </button>
 
@@ -135,7 +135,7 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
                 </p>
 
                 <div className="mt-3 flex justify-center">
-                    <Link href="/admin" prefetch={false} onClick={onClose} className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-gray-500 transition-colors hover:text-[#348B4C] focus-visible:text-[#348B4C]"><LockKeyhole size={12} aria-hidden="true" /> Entrar como ADM</Link>
+                    <Link href="/admin" prefetch={false} onClick={onClose} className="inline-flex min-h-11 items-center gap-1.5 rounded-md px-3 py-2 text-xs font-medium text-gray-500 transition-colors hover:text-[#348B4C] focus-visible:text-[#348B4C]"><LockKeyhole size={12} aria-hidden="true" /> Entrar como ADM</Link>
                 </div>
 
                 <div className="mt-6 border-t border-gray-100 pt-5">
