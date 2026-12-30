@@ -7,6 +7,7 @@ export type Development = {
     name: string;
     image: string;
     imagePlaceholder?: boolean;
+    gallery?: { src: string; label: string }[];
     description: string;
     location?: string;
     municipality: string;
@@ -408,8 +409,14 @@ export const developments: Development[] = [
     {
         "id": 19,
         "name": "Vila Oceano",
-        "image": "/images/canoaResidence.png",
-        "imagePlaceholder": true,
+        image: "/images/vila-oceano/portaria.webp",
+        badge: "Imagem ilustrativa",
+        gallery: [
+            { src: "/images/vila-oceano/portaria.webp", label: "Portaria" },
+            { src: "/images/vila-oceano/piscina.webp", label: "Piscina" },
+            { src: "/images/vila-oceano/convivencia.webp", label: "Área de convivência" },
+            { src: "/images/vila-oceano/quadra.webp", label: "Quadra poliesportiva" },
+        ],
         "description": "Loteamento fechado em Majorlândia, nas proximidades da praia.",
         "location": "Majorlândia - CE",
         "municipality": "Aracati",

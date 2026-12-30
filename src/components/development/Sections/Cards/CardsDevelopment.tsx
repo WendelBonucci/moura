@@ -8,6 +8,28 @@ import { ArrowRight, Building2, CheckCircle2, MapPin, Search, X, } from "lucide-
 
 import { developments, developmentRegions, filterDevelopments, formatDevelopmentPrice, developmentCommercialNotice, type Development, type DevelopmentRegion } from "@/lib/developments";
 
+function DevelopmentGallery({ photos, name }: { photos: NonNullable<Development["gallery"]>; name: string }) {
+    const [active, setActive] = useState(0);
+    const photo = photos[active];
+    if (!photo) return null;
+
+    return (
+        <figure className="mt-5">
+            <div className="relative aspect-4/3 overflow-hidden rounded-2xl bg-[#EAF6ED]">
+                <Image src={photo.src} alt={`${photo.label} do ${name}`} fill sizes="(max-width: 600px) 90vw, 508px" className="object-contain" />
+            </div>
+            <figcaption aria-live="polite" className="my-3 text-sm text-[#405747]">{photo.label} · Imagem ilustrativa</figcaption>
+            <div className="grid grid-cols-4 gap-2">
+                {photos.map(({ src, label }, index) => (
+                    <button key={src} type="button" aria-label={`Mostrar imagem de ${label}`} aria-pressed={index === active} onClick={() => setActive(index)} className="relative aspect-4/3 min-h-11 cursor-pointer overflow-hidden rounded-lg aria-pressed:ring-2 aria-pressed:ring-[#286638] aria-pressed:ring-offset-2">
+                        <Image src={src} alt="" fill sizes="120px" className="object-cover" />
+                    </button>
+                ))}
+            </div>
+        </figure>
+    );
+}
+
 export default function CardsDevelopment() {
     const [selectedDevelopment, setSelectedDevelopment] =
         useState<Development | null>(null);
@@ -281,6 +303,7 @@ export default function CardsDevelopment() {
                             <h2 id="development-modal-title" className="mt-5 pr-6 text-2xl font-bold tracking-tight text-[#0F1F17] sm:text-3xl">{selectedDevelopment.name}</h2>
                             <p className="mt-2 flex items-center gap-2 text-sm text-[#53675A]"><MapPin size={17} aria-hidden="true" /> {selectedDevelopment.location}</p>
                             <p id="development-modal-description" className="mt-4 text-sm leading-7 text-[#647168]">{selectedDevelopment.description}</p>
+                            {selectedDevelopment.gallery && <DevelopmentGallery key={selectedDevelopment.id} photos={selectedDevelopment.gallery} name={selectedDevelopment.name} />}
                             <div className="mt-5 grid grid-cols-2 gap-3 rounded-2xl bg-[#F6F9F6] p-4 text-sm text-[#53675A]">
                                 <div><p>Parcela anunciada</p><p className="mt-1 font-bold text-[#1E3A2E]">{selectedDevelopment.monthlyCents !== null ? "A partir de " + formatDevelopmentPrice(selectedDevelopment.monthlyCents) + "/mês" : "Sob consulta"}</p></div>
                                 <div><p>Financiamento</p><p className="mt-1 font-bold text-[#1E3A2E]">Até {selectedDevelopment.maxInstallments}x</p></div>
