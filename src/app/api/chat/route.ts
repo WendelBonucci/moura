@@ -1,3 +1,4 @@
+import { portfolioAnswer } from "@/lib/chatbot/portfolio";
 import { NextResponse } from "next/server";
 import { chatRequestSchema, type ChatResponse } from "@/lib/chatbot/types";
 import { getKeywordResponse } from "@/lib/chatbot/keywords";
@@ -10,7 +11,7 @@ export async function POST(request: Request) {
     if (!parsed.success) return NextResponse.json({ error: "Mensagem inválida." }, { status: 400 });
 
     const { message, history } = parsed.data;
-    const keywordResponse = getKeywordResponse(message, history.length > 0);
+    const keywordResponse = portfolioAnswer(message, history) ?? getKeywordResponse(message, history.length > 0);
     if (keywordResponse) return NextResponse.json({ response: keywordResponse, source: "keywords" } satisfies ChatResponse);
 
     try {
